@@ -57,6 +57,9 @@ h2 small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;color
 .row input[type=text]{flex:1;min-width:0;font:inherit;font-size:20px;font-weight:900;padding:10px 12px;border:2px solid var(--navy);border-radius:10px;background:var(--cream);color:var(--navy)}
 .row input[type=text]:focus{outline:3px solid var(--yellow);outline-offset:1px}
 .row .unit{font-weight:900}
+.f select{font:inherit;font-size:16px;font-weight:900;padding:8px 10px;border:2px solid var(--navy);border-radius:10px;background:var(--cream);color:var(--navy)}
+.sel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:700;margin-top:10px}
+td small,th small{display:block;font-size:11px;font-weight:700;opacity:.72;line-height:1.4}
 .echo{font-size:12px;font-weight:700;margin-top:4px;min-height:1.2em}
 input[type=range]{width:100%;margin:12px 0 2px;accent-color:var(--navy);height:28px}
 .seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -130,7 +133,7 @@ body.past .rail{opacity:1;visibility:visible}
  <div class="chips num" id="oChips"></div>
  <div class="err" id="err" role="alert"></div>
  <div class="split">
-  <div class="lbl num"><span>借りる額 <span id="oLoan">-</span></span><span id="oSplitPct"></span></div>
+  <div class="lbl num"><span>借りる額（割賦元金） <span id="oLoan">-</span></span><span id="oSplitPct"></span></div>
   <div class="track" aria-hidden="true"><div class="seg pay" id="segPay">返していく分</div><div class="seg res" id="segRes">据え置く残価</div></div>
   <div class="legend"><span><i style="background:var(--navy)"></i>毎月の支払いで返していく分</span><span><i style="background:var(--yellow)"></i>最後まで据え置く残価（この分にも利息が付く）</span></div>
  </div>
@@ -148,9 +151,13 @@ body.past .rail{opacity:1;visibility:visible}
   <div class="f"><label for="iRate">実質年率</label><p class="hint">見積書の「実質年率」。キャンペーンの金利なら、その数字を入れます。</p>
    <div class="row"><input id="iRate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next"><span class="unit">%</span></div>
    <input id="rRate" type="range" min="0" max="12" step="0.1" aria-label="実質年率をスライダーで変える"></div>
-  <div class="f"><label for="iN">支払回数</label><p class="hint">毎月払う回数。この計算では、最後の回に残価もまとめて払うとして数えます。</p>
+  <div class="f"><label for="iN">支払回数</label><p class="hint">毎月払う回数（ボーナス月も1回と数えます）。この計算では、最後の回に残価もまとめて払うとして数えます。</p>
    <div class="row"><input id="iN" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><span class="unit">回</span></div>
    <div class="seg-btns" id="nBtns"><button type="button" data-n="36">36回</button><button type="button" data-n="48">48回</button><button type="button" data-n="60">60回</button><button type="button" data-n="72">72回</button><button type="button" data-n="84">84回</button></div></div>
+  <div class="f"><label for="iBon">ボーナス払いの加算額（1回分、あれば）</label><p class="hint">年2回のボーナス月に、毎月の額に足して払う分。見積書では「ボーナス月加算額」などの欄です。ない場合は0のままで、記事と同じ計算になります。</p>
+   <div class="row"><input id="iBon" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0"><span class="unit">円</span></div><div class="echo num" id="eBon"></div>
+   <div class="sel"><label for="sFirst">初回の支払い</label><select id="sFirst"></select><label for="sB1">ボーナス月</label><select id="sB1"></select><span>と</span><select id="sB2"></select></div>
+   <p class="hint" style="margin-top:8px">最終回の月はボーナスの加算なしとして計算します。ボーナス月の数え方や利息のかけ方は契約で違うことがあります。</p></div>
  </div>
  <div class="tools"><button class="btn" type="button" id="bEx">記事の例を入れる</button><button class="btn ghost" type="button" id="bClr">数字を消す</button></div>
 </section>
@@ -166,11 +173,12 @@ body.past .rail{opacity:1;visibility:visible}
 
 <section>
  <h2><small>COMPARE</small>普通のローンとくらべる</h2>
- <div class="tw"><table class="num"><thead><tr><th></th><th>残クレ（満了時に買い取る）</th><th>普通のローン</th></tr></thead><tbody>
-  <tr><td>毎月</td><td id="tP1">-</td><td id="tP2">-</td></tr>
+ <div class="tw"><table class="num"><thead><tr><th></th><th>残クレ<small>満了時に残価を払って買い取る場合</small></th><th>普通のローン<small>同じ額を同じ年率と回数で借り、残価を据え置かない</small></th></tr></thead><tbody>
+  <tr><td>毎月の支払額<small>2回目以降の毎月の額</small></td><td id="tP1">-</td><td id="tP2">-</td></tr>
+  <tr id="rBon" hidden><td>ボーナス月に足す額<small>両方とも同じ額で計算</small></td><td id="tB1">-</td><td id="tB2">-</td></tr>
   <tr><td>うち据え置き分の利息（毎月）</td><td id="tR1">-</td><td>なし</td></tr>
-  <tr><td>利息の合計</td><td class="hl" id="tI1">-</td><td id="tI2">-</td></tr>
-  <tr><td>支払いの合計</td><td id="tT1">-</td><td id="tT2">-</td></tr>
+  <tr><td>利息の合計<small>見積書の分割払手数料の合計にあたる</small></td><td class="hl" id="tI1">-</td><td id="tI2">-</td></tr>
+  <tr><td>支払いの合計<small>借りる額と利息の合計</small></td><td id="tT1">-</td><td id="tT2">-</td></tr>
  </tbody></table></div>
  <p class="diff num" id="oDiff"></p>
 </section>
@@ -206,7 +214,7 @@ body.past .rail{opacity:1;visibility:visible}
 <section>
  <h2><small>EXAMPLE</small>入力例と結果の例</h2>
  <div class="tw"><table class="num"><thead><tr><th>入れた数字（架空の条件）</th><th></th></tr></thead><tbody>
-  <tr><td>借りる額</td><td>6,000,000円</td></tr><tr><td>残価</td><td>3,000,000円</td></tr><tr><td>実質年率</td><td>4.9%</td></tr><tr><td>支払回数</td><td>60回（頭金とボーナス払いなし）</td></tr>
+  <tr><td>借りる額（割賦元金）</td><td>6,000,000円</td></tr><tr><td>残価（最終回に据え置く額）</td><td>3,000,000円</td></tr><tr><td>実質年率</td><td>4.9%</td></tr><tr><td>支払回数</td><td>60回（頭金とボーナス払いなし）</td></tr>
  </tbody></table></div>
  <div class="tw" style="margin-top:10px"><table class="num"><thead><tr><th>出てくる答え</th><th>残クレ</th><th>普通のローン</th></tr></thead><tbody>
   <tr><td>毎月</td><td>68,726円</td><td>112,953円</td></tr>
@@ -220,7 +228,7 @@ body.past .rail{opacity:1;visibility:visible}
 <section>
  <h2><small>LIMITS</small>この計算が合わない場合</h2>
  <ul class="pts">
-  <li>ボーナス払いがある（この計算は毎月同じ額だけを払うモデルです）</li>
+  <li>ボーナス払いの利息のかけ方が契約で違う（この計算は、ボーナス月の加算額も毎月と同じ月利で計算します）</li>
   <li>途中で繰り上げ返済、乗り換え、解約などの精算をする</li>
   <li>最終回の残価を、もう一度分割にする（再クレジット）</li>
   <li>初回の日割りや端数の寄せ方、最終回の決め方が、契約で決まっている（毎月の額が少しずれます）</li>
@@ -236,7 +244,8 @@ body.past .rail{opacity:1;visibility:visible}
   <li>据え置き分の利息（毎月）＝残価×r</li>
   <li>残クレの毎月＝（借りる額−残価）を支払回数で元利均等に返す額＋残価×r</li>
   <li>普通のローンの毎月＝借りる額を支払回数で元利均等に返す額</li>
-  <li>利息の合計＝毎月×支払回数＋残価−借りる額（普通のローンは残価0）</li>
+  <li>ボーナス払いがあるとき：ボーナス月の加算額を月利 r で今の価値に引き直し、その合計を借りる額から引いてから毎月の額を出す（普通のローンも同じボーナスでくらべる）</li>
+  <li>利息の合計＝毎月×支払回数＋ボーナス加算額×回数＋残価−借りる額（普通のローンは残価0）</li>
   <li>円未満は最後に四捨五入</li>
  </ul>
 </section>
@@ -253,36 +262,42 @@ body.past .rail{opacity:1;visibility:visible}
 
 <script id="calc">
 /* 記事 kuro/ready/2026-12-19-zancre-suekioki.md と検算 kuro/kikaku/calc/zancre_suekioki.py と同じ式 */
-function zancreCalc(loan,residual,rateYear,n){
+function zancreCalc(loan,residual,rateYear,n,bonus,bonusMonths){
+  /* bonus：ボーナス月に足す額（1回分）。bonusMonths：ボーナス月にあたる支払いの回（1〜n-1）。なしなら記事と同じ式 */
+  bonus=bonus>0?bonus:0;const bm=new Set(bonus>0&&bonusMonths?bonusMonths.filter(t=>t>=1&&t<n):[]);
+  const cnt=bm.size;
   const i=rateYear/100/12;
-  let pay,amort;
-  if(i===0){amort=(loan-residual)/n;pay=amort;}
-  else{const v=Math.pow(1+i,-n);pay=i*(loan-residual*v)/(1-v);amort=(loan-residual)*i/(1-v);}
+  let pay,nPay,pvB=0;
+  if(i===0){pay=(loan-residual-bonus*cnt)/n;nPay=(loan-bonus*cnt)/n;}
+  else{const v=Math.pow(1+i,-n);bm.forEach(t=>{pvB+=bonus*Math.pow(1+i,-t);});
+    pay=i*(loan-residual*v-pvB)/(1-v);nPay=i*(loan-pvB)/(1-v);}
   const resInt=residual*i;
-  const totalInt=pay*n+residual-loan;
-  const nPay=i===0?loan/n:loan*i/(1-Math.pow(1+i,-n));
-  const nInt=nPay*n-loan;
+  const amort=pay-resInt;
+  const totalInt=pay*n+bonus*cnt+residual-loan;
+  const nInt=nPay*n+bonus*cnt-loan;
   /* 月ごとの累計（残クレ：据え置き分、そのほか。普通のローン） */
   const cumRes=[0],cumOther=[0],cumNormal=[0];
   let b=loan,bn=loan,cr=0,co=0,cn=0;
-  for(let k=1;k<=n;k++){const it=b*i;cr+=residual*i;co+=it-residual*i;b=b*(1+i)-pay;
-    const itn=bn*i;cn+=itn;bn=bn*(1+i)-nPay;cumRes.push(cr);cumOther.push(co);cumNormal.push(cn);}
-  return{pay,amort,resInt,resIntTotal:resInt*n,totalInt,total:pay*n+residual,nPay,nInt,nTotal:nPay*n,cumRes,cumOther,cumNormal};
+  for(let k=1;k<=n;k++){const it=b*i,bk=bm.has(k)?bonus:0;cr+=residual*i;co+=it-residual*i;b=b*(1+i)-pay-bk;
+    const itn=bn*i;cn+=itn;bn=bn*(1+i)-nPay-bk;cumRes.push(cr);cumOther.push(co);cumNormal.push(cn);}
+  return{pay,amort,resInt,resIntTotal:resInt*n,totalInt,total:pay*n+bonus*cnt+residual,nPay,nInt,nTotal:nPay*n+bonus*cnt,bonus,bonusCount:cnt,bonusTotal:bonus*cnt,cumRes,cumOther,cumNormal};
 }
+/* 初回の月とボーナス月（1〜12月）から、ボーナス月にあたる支払いの回を出す。最終回は除く */
+function bonusTimes(n,firstMonth,months){const out=[];for(let t=1;t<n;t++){const m=((firstMonth-1+t-1)%12)+1;if(months.includes(m))out.push(t);}return out;}
 function yen(x){return Math.round(x);}
-if(typeof module!=="undefined")module.exports={zancreCalc,yen};
+if(typeof module!=="undefined")module.exports={zancreCalc,yen,bonusTimes};
 </script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 const fmt=x=>yen(x).toLocaleString("ja-JP");
 const man=x=>{const m=x/10000;return(Math.round(m*10)/10).toLocaleString("ja-JP")+"万円";};
-const EX={loan:6000000,res:3000000,rate:4.9,n:60};
+const EX={loan:6000000,res:3000000,rate:4.9,n:60,bon:0,first:1,b1:7,b2:12};
 function toHalf(s){return String(s).replace(/[０-９．，]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s円%％回]/g,"");}
 function parseYen(s){s=toHalf(s);if(s==="")return NaN;let m=1;if(/万$/.test(s)){m=10000;s=s.replace(/万$/,"");}const v=parseFloat(s);return isNaN(v)?NaN:v*m;}
 function parseNum(s){s=toHalf(s);return s===""?NaN:parseFloat(s);}
 const st={...EX};
-function setInputs(){ $("iLoan").value=isNaN(st.loan)?"":fmt(st.loan); $("iRes").value=isNaN(st.res)?"":fmt(st.res);
+function setInputs(){ $("iBon").value=isNaN(st.bon)?"":fmt(st.bon); $("sFirst").value=String(st.first); $("sB1").value=String(st.b1); $("sB2").value=String(st.b2); $("iLoan").value=isNaN(st.loan)?"":fmt(st.loan); $("iRes").value=isNaN(st.res)?"":fmt(st.res);
   $("iRate").value=isNaN(st.rate)?"":String(st.rate); $("iN").value=isNaN(st.n)?"":String(st.n); syncRanges(); }
 function syncRanges(){ if(!isNaN(st.loan))$("rLoan").value=st.loan; if(!isNaN(st.res))$("rRes").value=st.res; if(!isNaN(st.rate))$("rRate").value=st.rate;
   document.querySelectorAll("#nBtns button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===st.n))); }
@@ -300,18 +315,21 @@ function check(){
   if(st.loan>0&&st.res>=st.loan)e.push("残価は、借りる額より小さい数字を入れてください。");
   if(!(st.rate>=0&&st.rate<=30))e.push("実質年率は0から30%の間で入れてください。");
   if(!(Number.isInteger(st.n)&&st.n>=1&&st.n<=120))e.push("支払回数は1から120回の整数で入れてください。");
+  if(!(st.bon>=0))e.push("ボーナス払いの加算額は0以上の数字で入れてください（ない場合は0）。");
   return e;}
 let last=null;
 function draw(){
   const e=check();const er=$("err");
   if(e.length){er.textContent=e.join(" ");er.classList.add("on");return;}
   er.classList.remove("on");
-  const r=zancreCalc(st.loan,st.res,st.rate,st.n);last=r;
+  const r=zancreCalc(st.loan,st.res,st.rate,st.n,st.bon,bonusTimes(st.n,st.first,[st.b1,st.b2]));
+  if(!(r.pay>0)||!(r.nPay>0)){er.textContent="ボーナス払いの加算額が大きすぎて、毎月の額が0円以下になります。加算額を小さくしてください。";er.classList.add("on");return;}
+  last=r;const hasB=r.bonusCount>0;
   const yrs=st.n/12,yrsTxt=(Number.isInteger(yrs)?yrs:Math.round(yrs*10)/10)+"年";
   tween("oResTotal",r.resIntTotal,fmt);
   $("kick").textContent="据え置いた残価 "+fmt(st.res)+"円にかかる利息（"+st.n+"回、概算）";
   $("oResLine").textContent="毎月の支払いのうち "+fmt(r.resInt)+"円が、据え置き分の利息。利息の合計 "+fmt(r.totalInt)+"円の中に入っている分で、別に上乗せされるものではありません。";
-  $("oChips").innerHTML='<span class="chip">毎月 '+fmt(r.pay)+'円</span><span class="chip">利息の合計 '+fmt(r.totalInt)+'円</span><span class="chip">普通のローンとの差 '+(yen(r.totalInt)===yen(r.nInt)?"なし":(yen(r.totalInt)>yen(r.nInt)?"＋":"−")+fmt(Math.abs(yen(r.totalInt)-yen(r.nInt)))+"円")+'</span>';
+  $("oChips").innerHTML='<span class="chip">毎月 '+fmt(r.pay)+'円</span><span class="chip">利息の合計 '+fmt(r.totalInt)+'円</span>'+(hasB?'<span class="chip">ボーナス月 ＋'+fmt(r.bonus)+'円 × '+r.bonusCount+'回</span>':'')+'<span class="chip">普通のローンとの差 '+(yen(r.totalInt)===yen(r.nInt)?"なし":(yen(r.totalInt)>yen(r.nInt)?"＋":"−")+fmt(Math.abs(yen(r.totalInt)-yen(r.nInt)))+"円")+'</span>';
   $("oLoan").textContent=fmt(st.loan)+"円";
   const pp=(st.loan-st.res)/st.loan;
   $("segPay").style.flexGrow=pp;$("segRes").style.flexGrow=1-pp;
@@ -321,12 +339,13 @@ function draw(){
   tween("dVal",r.resIntTotal,x=>fmt(x)+"円");
   $("tP1").textContent=fmt(r.pay)+"円";$("tP2").textContent=fmt(r.nPay)+"円";
   $("tR1").textContent=fmt(r.resInt)+"円";
+  $("rBon").hidden=!hasB;$("tB1").textContent=$("tB2").textContent=hasB?"＋"+fmt(r.bonus)+"円 × "+r.bonusCount+"回":"-";
   $("tI1").textContent=fmt(r.totalInt)+"円";$("tI2").textContent=fmt(r.nInt)+"円";
   $("tT1").textContent=fmt(r.total)+"円";$("tT2").textContent=fmt(r.nTotal)+"円";
   const dm=yen(r.nPay)-yen(r.pay),di=yen(r.totalInt)-yen(r.nInt);
   $("oDiff").textContent=st.res===0?"残価が0なら、普通のローンと同じです。":
     (di>=0?"同じ条件の普通のローンより、毎月は "+fmt(dm)+"円軽く、利息の合計は "+fmt(di)+"円多くなります（満了時に買い取る場合）。元金が減るのが遅いぶん、利息が増えます。":"この条件では、利息の合計は普通のローンより "+fmt(-di)+"円少なくなります。");
-  $("cBill").textContent="毎月 "+fmt(r.pay)+"円 × "+st.n+"回";
+  $("cBill").textContent="毎月 "+fmt(r.pay)+"円 × "+st.n+"回"+(hasB?"、ボーナス月は ＋"+fmt(r.bonus)+"円（"+r.bonusCount+"回）":"");
   $("cBill2").textContent="満了時に買い取るなら、最後に残価 "+fmt(st.res)+"円が加わります（一括か、もう一度のクレジット）。";
   $("cYear").textContent="約 "+fmt(r.totalInt/yrs)+"円／年";
   $("cYear2").textContent="利息の合計を"+yrsTxt+"でならした目安です。実際の請求は毎月の額に含まれ、年ごとに同じ額ではありません。";
@@ -376,18 +395,24 @@ function drawCheck(){
   if(!isNaN(f))out.push("分割払手数料の合計は、この計算の利息の合計より "+fmt(Math.abs(f-yen(r.totalInt)))+"円"+(f>=yen(r.totalInt)?"多い":"少ない")+"です。");
   $("oCheck").textContent=out.length?out.join(" ")+" 差が出るのは、初回の日割り、端数の寄せ方、最終回の決め方などが契約ごとに違うためです。金額は見積書と契約書が正です。":"見積書の数字を入れると、この計算との差を出します。";
 }
-function echo(){ $("eLoan").textContent=isNaN(st.loan)?"":"＝ "+man(st.loan); $("eRes").textContent=isNaN(st.res)?"":"＝ "+man(st.res); }
+function echo(){ $("eLoan").textContent=isNaN(st.loan)?"":"＝ "+man(st.loan); $("eRes").textContent=isNaN(st.res)?"":"＝ "+man(st.res); $("eBon").textContent=st.bon>0?"＝ "+man(st.bon):""; }
 $("iLoan").addEventListener("input",e=>{st.loan=parseYen(e.target.value);echo();syncRanges();draw();});
 $("iRes").addEventListener("input",e=>{st.res=parseYen(e.target.value);echo();syncRanges();draw();});
 $("iRate").addEventListener("input",e=>{st.rate=parseNum(e.target.value);syncRanges();draw();});
 $("iN").addEventListener("input",e=>{st.n=parseNum(e.target.value);syncRanges();draw();});
+["sFirst","sB1","sB2"].forEach(id=>{const sel=$(id);for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=String(m);o.textContent=m+"月";sel.appendChild(o);}});
+$("iBon").addEventListener("input",e=>{const v=parseYen(e.target.value);st.bon=e.target.value.trim()===""?0:v;echo();draw();});
+$("iBon").addEventListener("blur",e=>{if(!isNaN(st.bon))e.target.value=fmt(st.bon);});
+$("sFirst").addEventListener("change",e=>{st.first=+e.target.value;draw();});
+$("sB1").addEventListener("change",e=>{st.b1=+e.target.value;draw();});
+$("sB2").addEventListener("change",e=>{st.b2=+e.target.value;draw();});
 ["iLoan","iRes"].forEach(id=>$(id).addEventListener("blur",e=>{const v=parseYen(e.target.value);if(!isNaN(v))e.target.value=fmt(v);}));
 $("rLoan").addEventListener("input",e=>{st.loan=+e.target.value;if(st.res>=st.loan)st.res=Math.max(0,st.loan-100000);setInputs();echo();draw();});
 $("rRes").addEventListener("input",e=>{st.res=Math.min(+e.target.value,st.loan-100000);setInputs();echo();draw();});
 $("rRate").addEventListener("input",e=>{st.rate=+e.target.value;setInputs();draw();});
 $("nBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.n=+b.dataset.n;setInputs();draw();});
 $("bEx").addEventListener("click",()=>{Object.assign(st,EX);setInputs();echo();draw();});
-$("bClr").addEventListener("click",()=>{st.loan=NaN;st.res=NaN;st.rate=NaN;st.n=NaN;["iQPay","iQFee"].forEach(id=>$(id).value="");setInputs();echo();draw();$("iLoan").focus();});
+$("bClr").addEventListener("click",()=>{st.loan=NaN;st.res=NaN;st.rate=NaN;st.n=NaN;st.bon=0;["iQPay","iQFee"].forEach(id=>$(id).value="");setInputs();echo();draw();$("iLoan").focus();});
 ["iQPay","iQFee"].forEach(id=>$(id).addEventListener("input",drawCheck));
 /* 答えが画面から外れたら、下に要約を出す */
 const hero=document.querySelector(".hero");
