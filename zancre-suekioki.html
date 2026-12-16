@@ -105,7 +105,7 @@ td.hl{background:var(--yellow);font-weight:900}
 /* 広い画面の両端（PCだけ） */
 .rail{display:none}
 @media(min-width:1280px){
-.rail{display:block;box-sizing:border-box;position:fixed;top:50%;width:228px;transform:translateY(-50%);border:2px dashed var(--navy2);border-radius:16px;padding:14px 14px 12px;background:var(--cream);font-size:13px;line-height:1.65;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:5}
+.rail{display:block;box-sizing:border-box;position:fixed;top:max(80px,calc(50% - 280px));width:228px;border:2px dashed var(--navy2);border-radius:16px;padding:14px 14px 12px;background:var(--cream);font-size:13px;line-height:1.65;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:5}
 .rail.l{right:calc(50% + 414px)}.rail.r{left:calc(50% + 414px)}
 body.past .rail{opacity:1;visibility:visible}
 .rail .tag{display:inline-block;font-size:11px;font-weight:900;border:1.5px solid var(--navy);border-radius:4px;padding:0 6px;margin-bottom:6px}
