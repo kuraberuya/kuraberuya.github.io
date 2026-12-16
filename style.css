@@ -58,5 +58,6 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 .rail p{margin:0 0 .5rem}
 .rail a{display:block;margin-top:.4rem;padding:.4rem .6rem;border:2px solid var(--navy);border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
 .rail a:hover{background:var(--acc);color:#1d2b4f}
+.rail a.bn{padding:0;border:0;border-radius:6px;overflow:hidden;margin-top:.5rem}.rail a.bn:hover{background:none;opacity:.9}.rail a.bn img{display:block;width:100%;height:auto}.rail>img[width="1"]{position:absolute;width:1px;height:1px}
 }
 .hero h1 .nw{white-space:nowrap}
