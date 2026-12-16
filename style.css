@@ -59,3 +59,4 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 .rail a{display:block;margin-top:.4rem;padding:.4rem .6rem;border:2px solid var(--navy);border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
 .rail a:hover{background:var(--acc);color:#1d2b4f}
 }
+.hero h1 .nw{white-space:nowrap}
