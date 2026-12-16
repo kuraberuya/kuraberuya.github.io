@@ -54,7 +54,7 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 .rail{display:block;box-sizing:border-box;position:fixed;top:max(5.5rem,calc(50% - 19rem));width:13.5rem;border:2px dashed var(--line);border-radius:12px;padding:.8rem .85rem;background:var(--bg);font-size:.85rem;line-height:1.6;z-index:5}
 .rail.l{right:calc(50% + 23rem + 1.5rem)}.rail.r{left:calc(50% + 23rem + 1.5rem)}
 .rail .tag{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--navy);border-radius:4px;padding:0 .4rem;margin-bottom:.3rem}
-.rail b{display:block;font-size:.92rem;margin-bottom:.2rem}
+.rail b{display:block;font-size:.86rem;margin-bottom:.2rem;white-space:nowrap}
 .rail p{margin:0 0 .5rem}
 .rail a{display:block;margin-top:.4rem;padding:.4rem .6rem;border:2px solid var(--navy);border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
 .rail a:hover{background:var(--acc);color:#1d2b4f}
