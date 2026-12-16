@@ -99,6 +99,19 @@ td.hl{background:var(--yellow);font-weight:900}
 .dock b{color:var(--yellow);font-size:20px}
 @media(min-width:900px){.dock{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 広い画面の両端（PCだけ） */
+.rail{display:none}
+@media(min-width:1280px){
+.rail{display:block;box-sizing:border-box;position:fixed;top:50%;width:228px;transform:translateY(-50%);border:2px dashed var(--navy2);border-radius:16px;padding:14px 14px 12px;background:var(--cream);font-size:13px;line-height:1.65;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:5}
+.rail.l{right:calc(50% + 414px)}.rail.r{left:calc(50% + 414px)}
+body.past .rail{opacity:1;visibility:visible}
+.rail .tag{display:inline-block;font-size:11px;font-weight:900;border:1.5px solid var(--navy);border-radius:4px;padding:0 6px;margin-bottom:6px}
+.rail b{display:block;font-size:14px;margin-bottom:4px}
+.rail p{margin:0 0 8px}
+.rail a{display:block;margin-top:6px;padding:7px 10px;border:2px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:900;text-decoration:none;text-align:center}
+.rail a:hover{background:var(--yellow)}
+}
+@media(prefers-reduced-motion:reduce){.rail{transition:none}}
 </style></head><body>
 <p class="prline">#PR　このページにはアフィリエイト広告を含みます。広告の場所には【PR】と書いています。計算の結果は広告と関係ありません。</p>
 <header><div class="in">
@@ -107,6 +120,8 @@ td.hl{background:var(--yellow);font-weight:900}
 <p class="lead">見積書の4つの数字を入れると、5年後などに払う（または車で返す）残価にかかる利息を、その場で計算します。入力した数字はこの画面の中だけで計算し、どこにも送りません。</p>
 </div></header>
 
+<aside class="rail l" aria-label="広告"><span class="tag">【PR】</span><b>満了の前に、今の車の値段を知る</b><p>残価とくらべるときは、買取額の目安があると決めやすくなります。査定の申し込みは無料です。</p><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL2+FVK72A+32YG+HVFKY" rel="nofollow sponsored noopener">中古車買取カーネクスト</a><a href="https://px.a8.net/svt/ejp?a8mat=4BEBOY+912QMA+5TUQ+5YRHE" rel="nofollow sponsored noopener">ソコカラ</a></aside>
+<aside class="rail r" aria-label="自社商品のご案内"><b>くらべる屋の自社商品のご案内です</b><p>返す、乗り換える、買い取るを、自分の見積もりの数字で並べられるExcelシートです（有料）。</p><a href="https://note.com/kuraberu_ya/n/n55aea0697e7f">シートの説明を見る（note）</a><a href="./">ほかのくらべるデータ</a></aside>
 <main>
 <div class="hero" aria-live="polite">
  <p class="kicker" id="kick">据え置いた残価にかかる利息（概算）</p>
@@ -381,4 +396,5 @@ setInputs();echo();draw();
 const ro=new ResizeObserver(()=>{if(cur)render(cur);});ro.observe($("chart"));
 })();
 </script>
+<script>(function(){var h=document.querySelector("header");if(!h||!("IntersectionObserver" in window)){document.body.classList.add("past");return;}new IntersectionObserver(function(es){document.body.classList.toggle("past",!es[0].isIntersecting);}).observe(h);})();</script>
 </body></html>

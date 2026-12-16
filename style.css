@@ -43,3 +43,19 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 .hubimg{display:block;width:calc(100% + 2rem);height:auto;margin:-.9rem -1rem .7rem;border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}
 .hero h1 .mk{white-space:nowrap;display:inline-block;line-height:1.12;padding:.04em .14em;margin-top:.14em;border-radius:6px}
 @media (min-width:760px){.hero h1{font-size:clamp(2rem,4.2vw,3rem)}}
+.feature{display:block;margin:0 0 1rem;padding:1rem 1.1rem;border-radius:14px;background:#f7c948;color:#1d2b4f;text-decoration:none}
+.feature .ftag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;border:1.5px solid #1d2b4f;border-radius:4px;padding:0 .5rem}
+.feature .ft{display:block;font-size:1.25rem;font-weight:900;line-height:1.4;margin:.35rem 0 .3rem}
+.feature .fs{display:block;font-size:.92rem;line-height:1.6}
+.feature .fgo{display:inline-block;margin-top:.6rem;padding:.45rem 1rem;border-radius:999px;background:#1d2b4f;color:#ffffff;font-weight:700}
+.feature:hover .fgo,.feature:focus-visible .fgo{background:#ffffff;color:#1d2b4f}
+.rail{display:none}
+@media (min-width:1240px){
+.rail{display:block;box-sizing:border-box;position:fixed;top:50%;width:13.5rem;transform:translateY(-50%);border:2px dashed var(--line);border-radius:12px;padding:.8rem .85rem;background:var(--bg);font-size:.85rem;line-height:1.6;z-index:5}
+.rail.l{right:calc(50% + 23rem + 1.5rem)}.rail.r{left:calc(50% + 23rem + 1.5rem)}
+.rail .tag{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--navy);border-radius:4px;padding:0 .4rem;margin-bottom:.3rem}
+.rail b{display:block;font-size:.92rem;margin-bottom:.2rem}
+.rail p{margin:0 0 .5rem}
+.rail a{display:block;margin-top:.4rem;padding:.4rem .6rem;border:2px solid var(--navy);border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
+.rail a:hover{background:var(--acc);color:#1d2b4f}
+}
