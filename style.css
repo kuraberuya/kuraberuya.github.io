@@ -62,3 +62,4 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 @media (max-height:720px){.rail .opt{display:none}}
 }
 .hero h1 .nw{white-space:nowrap}
+.adbox{display:block;border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:1.4rem 0;font-size:.92rem}.adbox .tag{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--navy);border-radius:4px;padding:0 .4rem;margin-bottom:.3rem}.adbox p{margin:0 0 .4rem}.adbox .links{margin:0;font-weight:700}

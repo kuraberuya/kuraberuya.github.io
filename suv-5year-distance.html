@@ -22,9 +22,22 @@ td input{width:100%;min-width:84px;padding:6px;font-size:15px;border:1px solid v
 .bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700;font-size:14px}.bar .n{width:9.5em;flex:none}.bar .b{height:22px;background:var(--navy)}.bar .v{white-space:nowrap}
 .note{font-size:13px;font-weight:500;border-top:2px solid var(--navy);padding-top:10px;margin-top:20px}
 .cta{background:#fff;border:2px solid var(--navy);padding:14px;margin:20px 0}.cta a{color:var(--navy);font-weight:900}
+.prline{margin:12px 0 0;background:var(--yellow);color:var(--navy);padding:6px 12px;font-size:13px;font-weight:700;line-height:1.6}
+.adbox{border:2px dashed var(--line);background:#fff;padding:12px 14px;margin:20px 0;font-size:14px}.adbox .tag,.rail .tag{display:inline-block;font-size:11px;font-weight:900;border:1.5px solid var(--navy);border-radius:4px;padding:0 6px;margin-bottom:4px}.adbox p{margin:0 0 6px}.adbox a{color:var(--navy);font-weight:700}
+.rail{display:none}
+@media (min-width:1360px){
+.rail{display:block;position:fixed;top:max(170px,calc(50% - 280px));width:216px;border:2px dashed var(--line);border-radius:12px;padding:12px 13px;background:var(--cream);font-size:13px;line-height:1.6;z-index:5}
+.rail.l{right:calc(50% + 446px)}.rail.r{left:calc(50% + 446px)}
+.rail b{display:block;font-size:14px;margin-bottom:4px}.rail p{margin:0 0 8px}
+.rail a.bn{display:block;margin-top:8px;border-radius:6px;overflow:hidden}.rail a.bn:hover{opacity:.9}.rail a.bn img{display:block;width:100%;height:auto}.rail>img[width="1"]{position:absolute;width:1px;height:1px}
+}
+@media (min-width:1360px) and (max-height:720px){.rail .opt{display:none}}
 </style></head><body>
 <header><div class="in"><div class="brand"><a href="./" style="color:#fff;text-decoration:none">くらべる屋データ</a>｜車のお金</div><h1>走る距離で変わる<b>総費用</b><br>RAV4、新型CX-5、フォレスター</h1></div></header>
+<aside class="rail l" aria-label="広告"><span class="tag">【PR】</span><b>今の車の値段も<br>入れてくらべる</b><p>結果は、売るときの値段で大きく変わります。今の車の額は査定で分かります（申し込みは無料）。</p><a class="bn" href="https://px.a8.net/svt/ejp?a8mat=4BEFL2+FVK72A+32YG+HWPVL" rel="nofollow sponsored noopener"><img border="0" width="300" height="250" alt="中古車買取カーネクスト" loading="lazy" src="https://www29.a8.net/svt/bgt?aid=261013862960&wid=003&eno=01&mid=s00000014380003008000&mc=1"></a><img border="0" width="1" height="1" loading="lazy" src="https://www13.a8.net/0.gif?a8mat=4BEFL2+FVK72A+32YG+HWPVL" alt=""><a class="bn" href="https://px.a8.net/svt/ejp?a8mat=4BEBOY+912QMA+5TUQ+5YZ75" rel="nofollow sponsored noopener"><img border="0" width="300" height="250" alt="車買取ソコカラ" loading="lazy" src="https://www29.a8.net/svt/bgt?aid=261008818546&wid=003&eno=01&mid=s00000027197001003000&mc=1"></a><img border="0" width="1" height="1" loading="lazy" src="https://www12.a8.net/0.gif?a8mat=4BEBOY+912QMA+5TUQ+5YZ75" alt=""></aside>
+<aside class="rail r" aria-label="広告"><span class="tag">【PR】</span><b>保険料は<br>この計算の外</b><p>任意保険は計算に入れていません。車ごとの保険料は見積もりで確かめられます。</p><a class="bn" href="https://px.a8.net/svt/ejp?a8mat=4BEBP4+8OKMWY+2PS+15PUCX" rel="nofollow sponsored noopener"><img border="0" width="200" height="200" alt="インズウェブ 自動車保険の一括見積もり" loading="lazy" src="https://www25.a8.net/svt/bgt?aid=261008824525&wid=003&eno=01&mid=s00000000352007007000&mc=1"></a><img border="0" width="1" height="1" loading="lazy" src="https://www15.a8.net/0.gif?a8mat=4BEBP4+8OKMWY+2PS+15PUCX" alt=""></aside>
 <main>
+<p class="prline">#PR　このページにはアフィリエイト広告を含みます。広告の場所には【PR】と書いています。数字と計算の結果は広告と関係ありません。</p>
 <div class="ans" id="ans" aria-live="polite"></div>
 <h2>自分の条件に変える</h2>
 <div class="grid">
@@ -38,8 +51,9 @@ td input{width:100%;min-width:84px;padding:6px;font-size:15px;border:1px solid v
 <div class="tw"><table><thead><tr><th>車</th><th>値下がり</th><th>燃料代</th><th>税、車検など</th><th>総費用</th><th>月あたり</th></tr></thead><tbody id="tb"></tbody></table></div>
 <h2>車の数字を変える</h2>
 <div class="tw"><table><thead><tr><th>車</th><th>本体価格（万円）</th><th>WLTC燃費（km/L）</th></tr></thead><tbody id="cars"></tbody></table></div>
+<aside class="adbox" aria-label="広告"><span class="tag">【PR】</span><p>この計算は、売るときの値段と任意保険を仮の条件にしています。今の車がいくらで売れるか、候補の車の保険料がいくらかを先に知っておくと、自分の数字でくらべやすくなります。査定と見積もりの申し込みは無料です。</p><p class="links"><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL2+FVK72A+32YG+HVFKY" rel="nofollow sponsored noopener">中古車買取カーネクスト</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BEFL2+FVK72A+32YG+HVFKY" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BEBOY+912QMA+5TUQ+5YRHE" rel="nofollow sponsored noopener">ソコカラ</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BEBOY+912QMA+5TUQ+5YRHE" alt=""><br><a href="https://px.a8.net/svt/ejp?a8mat=4BEBP4+8OKMWY+2PS+15OZHU" rel="nofollow sponsored noopener">インズウェブの自動車保険一括見積もり</a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BEBP4+8OKMWY+2PS+15OZHU" alt=""></p></aside>
 <div class="cta">今の車を含めた4台を、売却額3通り、燃料の種類ごとの値段で比べ直して保存したい場合は、<a href="https://note.com/kuraberu_ya/n/ne47ddcb88bda">比較シート（Excel）</a>があります。年ごとの費用、何年目に逆転するか、ローン、見積書の諸費用まで1つで計算できます。計算の考え方は<a href="https://note.com/kuraberu_ya/n/n95bce5a6941e">noteの記事</a>、年1万kmの場合の表は<a href="suv-5year-rav4-cx5-forester.html">こちらのデータ</a>にまとめています。</div>
-<p class="note">計算の条件：支払総額は本体価格に上乗せ費用50万円を足した額。値下がりは、支払総額から売るときの値段を引いた額。計算に使う燃費はWLTCの85%。税、車検、点検、タイヤは3台とも年11.75万円。任意保険、駐車場、ローン利息は含みません。走行距離が多いと売るときの値段は下がりやすく、消耗品の交換も早まりますが、この計算には入れていません。<br>本体価格とWLTC燃費は2026年10月6日に各社の公式情報で確認した値（RAV4 Adventure ハイブリッド E-Four、新型CX-5 L 4WD マイルドハイブリッド、フォレスター X-BREAK S:HEV EX）。そのほかは比較のための架空の条件で、実際の見積額や買取額ではありません。このページに広告はありません。計算式の確認日：2026年11月12日。</p>
+<p class="note">計算の条件：支払総額は本体価格に上乗せ費用50万円を足した額。値下がりは、支払総額から売るときの値段を引いた額。計算に使う燃費はWLTCの85%。税、車検、点検、タイヤは3台とも年11.75万円。任意保険、駐車場、ローン利息は含みません。走行距離が多いと売るときの値段は下がりやすく、消耗品の交換も早まりますが、この計算には入れていません。<br>本体価格とWLTC燃費は2026年10月6日に各社の公式情報で確認した値（RAV4 Adventure ハイブリッド E-Four、新型CX-5 L 4WD マイルドハイブリッド、フォレスター X-BREAK S:HEV EX）。そのほかは比較のための架空の条件で、実際の見積額や買取額ではありません。【PR】と書いた場所はアフィリエイト広告で、計算の結果とは関係ありません。計算式の確認日：2026年11月12日。</p>
 </main>
 <script>
 const cars=[{n:"RAV4",p:450,f:22.9},{n:"新型CX-5",p:430.65,f:14.2},{n:"フォレスター",p:452.1,f:19.1}];
