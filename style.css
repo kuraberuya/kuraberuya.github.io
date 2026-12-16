@@ -42,7 +42,7 @@ main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;ma
 }
 .hubimg{display:block;width:calc(100% + 2rem);height:auto;margin:-.9rem -1rem .7rem;border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}
 .hero h1 .mk{white-space:nowrap;display:inline-block;line-height:1.12;padding:.04em .14em;margin-top:.14em;border-radius:6px}
-@media (min-width:760px){.hero h1{font-size:clamp(2rem,4.2vw,3rem)}}
+@media (min-width:760px){.hero h1{font-size:clamp(2rem,3.6vw,2.6rem)}}
 .feature{display:block;margin:0 0 1rem;padding:1rem 1.1rem;border-radius:14px;background:#f7c948;color:#1d2b4f;text-decoration:none}
 .feature .ftag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;border:1.5px solid #1d2b4f;border-radius:4px;padding:0 .5rem}
 .feature .ft{display:block;font-size:1.25rem;font-weight:900;line-height:1.4;margin:.35rem 0 .3rem}
