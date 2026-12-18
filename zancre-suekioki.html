@@ -30,6 +30,9 @@ h2 small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;color
 .sub{margin:8px 0 0;font-size:15px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{border:2px solid var(--navy);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.ret{margin-top:12px;border:2px dashed var(--navy);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.65}
+.ret b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+.ret p{margin:0}
 .err{display:none;margin-top:12px;background:var(--yellow);border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
 .err.on{display:block}
 /* 見える化：借りる額の分かれ方 */
@@ -132,6 +135,7 @@ body.past .rail{opacity:1;visibility:visible}
  <p class="big num"><mark id="oResTotal">-</mark><span class="u">円</span></p>
  <p class="sub num" id="oResLine">-</p>
  <div class="chips num" id="oChips"></div>
+ <div class="ret num" id="oRet"><b>車を返す場合の条件</b><p id="oRetTxt">-</p></div>
  <div class="err" id="err" role="alert"></div>
  <div class="split">
   <div class="lbl num"><span>借りる額（割賦元金） <span id="oLoan">-</span></span><span id="oSplitPct"></span></div>
@@ -325,7 +329,7 @@ function clearOut(){
   last=null;cur=null;cancelAnimationFrame(raf);
   ["oResTotal","dVal"].forEach(id=>{const el=$(id);cancelAnimationFrame(el._r);delete tw[id];el.textContent="-";});
   $("kick").textContent="据え置いた残価にかかる利息（概算）";
-  ["oResLine","oLoan","tP1","tP2","tR1","tI1","tI2","tT1","tT2","tB1","tB2","cBill","cBill2","cYear","cYear2","cReturn"].forEach(id=>$(id).textContent="-");
+  ["oResLine","oRetTxt","oLoan","tP1","tP2","tR1","tI1","tI2","tT1","tT2","tB1","tB2","cBill","cBill2","cYear","cYear2","cReturn"].forEach(id=>$(id).textContent="-");
   ["oChips","oSplitPct","oDiff","oCap"].forEach(id=>$(id).textContent="");
   $("segPay").style.flexGrow=1;$("segRes").style.flexGrow=1;$("segPay").textContent="";$("segRes").textContent="";
   $("rBon").hidden=true;$("chart").innerHTML="";$("dock").classList.remove("on");
@@ -343,6 +347,7 @@ function draw(){
   $("kick").textContent="据え置いた残価 "+fmt(st.res)+"円にかかる利息（"+st.n+"回、概算）";
   $("oResLine").textContent="毎月の支払いのうち "+fmt(r.resInt)+"円が、据え置き分の利息。利息の合計 "+fmt(r.totalInt)+"円の中に入っている分で、別に上乗せされるものではありません。";
   $("oChips").innerHTML='<span class="chip">毎月 '+fmt(r.pay)+'円</span><span class="chip">利息の合計 '+fmt(r.totalInt)+'円</span>'+(hasB?'<span class="chip">ボーナス月 ＋'+fmt(r.bonus)+'円 × '+r.bonusCount+'回</span>':'')+'<span class="chip">普通のローンとの差 '+(yen(r.totalInt)===yen(r.nInt)?"なし":(yen(r.totalInt)>yen(r.nInt)?"＋":"−")+fmt(Math.abs(yen(r.totalInt)-yen(r.nInt)))+"円")+'</span>';
+  $("oRetTxt").textContent="最終回の残価 "+fmt(st.res)+"円は払わずに済みますが、車は手元に残りません。毎月の支払いに含まれていた利息 "+fmt(r.totalInt)+"円は戻りません。契約の走行距離の上限を超えた分や、傷、へこみ、事故の跡は、返却時に別に精算されることがあります。上限や基準は契約書で確かめてください。";
   $("oLoan").textContent=fmt(st.loan)+"円";
   const pp=(st.loan-st.res)/st.loan;
   $("segPay").style.flexGrow=pp;$("segRes").style.flexGrow=1-pp;
