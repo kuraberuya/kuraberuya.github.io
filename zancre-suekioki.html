@@ -260,7 +260,7 @@ body.past .rail{opacity:1;visibility:visible}
  <p>このページの数字は概算です。<strong>金額は見積書と契約書が正です。</strong>実際の支払額は、販売店とローン会社の条件、初回の日割り、端数の扱いなどで変わります。</p>
  <p>残価設定型のプランでは、満了時に乗り換え、返却、買い取り（一括か再度のクレジット）から選ぶ形が一般的です（<a href="https://toyota.jp/request/payment/tripleassist4/" rel="noopener">トヨタ 残価設定型プランFAQ</a>）。総額だけで得か損かは決められないので、5年後にどうするつもりかと合わせて考えてください。</p>
  <p>入力した数字は送信も保存もしません。【PR】と書いた場所はアフィリエイト広告で、計算の結果とは関係ありません。計算式の確認日：2026年12月16日。</p>
- <a class="back" id="noteLink" href="https://note.com/kuraberu_ya">くらべる屋のnoteへ</a>
+ <a class="back" id="noteLink" href="https://note.com/kuraberu_ya/n/n04b8aa598184">この計算の解説記事を読む（note）</a>
 </div>
 </main>
 
@@ -347,7 +347,7 @@ function draw(){
   $("kick").textContent="据え置いた残価 "+fmt(st.res)+"円にかかる利息（"+st.n+"回、概算）";
   $("oResLine").textContent="毎月の支払いのうち "+fmt(r.resInt)+"円が、据え置き分の利息。利息の合計 "+fmt(r.totalInt)+"円の中に入っている分で、別に上乗せされるものではありません。";
   $("oChips").innerHTML='<span class="chip">毎月 '+fmt(r.pay)+'円</span><span class="chip">利息の合計 '+fmt(r.totalInt)+'円</span>'+(hasB?'<span class="chip">ボーナス月 ＋'+fmt(r.bonus)+'円 × '+r.bonusCount+'回</span>':'')+'<span class="chip">普通のローンとの差 '+(yen(r.totalInt)===yen(r.nInt)?"なし":(yen(r.totalInt)>yen(r.nInt)?"＋":"−")+fmt(Math.abs(yen(r.totalInt)-yen(r.nInt)))+"円")+'</span>';
-  $("oRetTxt").textContent="最終回の残価 "+fmt(st.res)+"円は払わずに済みますが、車は手元に残りません。毎月の支払いに含まれていた利息 "+fmt(r.totalInt)+"円は戻りません。契約の走行距離の上限を超えた分や、傷、へこみ、事故の跡は、返却時に別に精算されることがあります。上限や基準は契約書で確かめてください。";
+  $("oRetTxt").textContent="契約の返却条件を満たす場合、最終回の残価 "+fmt(st.res)+"円の支払いは不要です。条件を外れると、走行距離の上限を超えた分や、傷、へこみ、事故の跡など、車の状態に応じて別に精算されることがあります。上限や基準は契約書で確かめてください。返しても、毎月の支払いに含まれていた利息 "+fmt(r.totalInt)+"円は戻らず、車は手元に残りません。";
   $("oLoan").textContent=fmt(st.loan)+"円";
   const pp=(st.loan-st.res)/st.loan;
   $("segPay").style.flexGrow=pp;$("segRes").style.flexGrow=1-pp;
@@ -367,7 +367,7 @@ function draw(){
   $("cBill2").textContent="満了時に買い取るなら、最後に残価 "+fmt(st.res)+"円が加わります（一括か、もう一度のクレジット）。";
   $("cYear").textContent="約 "+fmt(r.totalInt/yrs)+"円／年";
   $("cYear2").textContent="利息の合計を"+yrsTxt+"でならした目安です。実際の請求は毎月の額に含まれ、年ごとに同じ額ではありません。";
-  $("cReturn").textContent="車を返せば最終回の残価 "+fmt(st.res)+"円は払いませんが、車は手元に残りません。毎月の支払いに含まれていた利息 "+fmt(r.totalInt)+"円は戻りません。返却時の精算（走行距離、傷など）は別にかかることがあります。";
+  $("cReturn").textContent="契約の返却条件を満たす場合、最終回の残価 "+fmt(st.res)+"円の支払いは不要ですが、車は手元に残りません。条件を外れると、走行距離や車の状態などに応じて別に精算が生じることがあります。毎月の支払いに含まれていた利息 "+fmt(r.totalInt)+"円は戻りません。";
   $("oCap").textContent=st.n+"回目までに、利息の合計は "+fmt(r.totalInt)+"円。そのうち黄色の "+fmt(r.resIntTotal)+"円が据え置いた残価の利息で、残りの "+fmt(yen(r.totalInt)-yen(r.resIntTotal))+"円は、毎月返していく分（借りる額から残価を引いた額）にかかる利息です。点線は同じ条件の普通のローン（"+fmt(r.nInt)+"円）。";
   drawChart(r);drawCheck();
 }
