@@ -34,7 +34,7 @@ footer{max-width:46rem;margin:2rem auto;padding:0 max(16px,env(safe-area-inset-l
 h2 .k{display:block;width:max-content;background:#f7c948;color:#1d2b4f;font-size:.8rem;padding:.1rem .6rem;border-radius:4px;margin-bottom:.3rem;letter-spacing:.08em}
 main h2:has(.k){border-left:0;padding-left:0;font-size:1.5rem;font-weight:900;margin-top:2.4rem}
 .herotxt{position:relative}
-.heroimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:right center;border-radius:10px;margin-top:1rem}
+.heroimg{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:right center;border-radius:10px;margin-top:1rem}
 @media (min-width:760px){
 .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:0;overflow:hidden}
 .herotxt{padding:1.8rem 0 1.8rem 1.6rem}
