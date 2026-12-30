@@ -16,7 +16,10 @@ header nav{display:flex;gap:26px;font-weight:700;font-size:15px}header nav a{tex
 /* 最初の画面：2台をくらべる */
 .top{background:linear-gradient(#0c1428,#1b2c57 62%,#14213f);color:#fff;padding:0 max(16px,calc(50vw - 570px)) 30px}
 .top .prline{padding:0 0 4px;background:none}
-h1{font-size:clamp(32px,9.2vw,40px);line-height:1.18}
+h1{font-size:clamp(23px,7.45vw,40px);line-height:1.25;white-space:nowrap;letter-spacing:-.02em}
+.ninki{display:flex;gap:6px;max-width:520px;margin:9px auto 0}.ninki button{flex:auto;width:auto;margin:0;min-height:44px;padding:0 2px;letter-spacing:-.03em;background:#22345f;color:#fff;border:1.5px solid #5a6fa3;font:700 12.5px/1.3 "Noto Sans JP","Hiragino Sans",sans-serif}.ninki button[aria-pressed=true]{background:var(--ki);border-color:var(--ki);color:var(--kon)}
+.nai2 b{color:#fff}.nai2{font-size:12.5px;line-height:1.55;color:#d8deec;max-width:520px;margin:12px auto 0}
+#wake{margin-top:12px}#wake table{table-layout:fixed}#wake td,#wake thead th{overflow-wrap:anywhere}#wake b{color:#c2410c}#wake th,#wake td{border-color:#d9dde3}#wake td{font-weight:700;font-size:16px}#wake th small{color:#4a5265}#wake .nashi td{font-weight:500;font-size:14px;text-align:center;color:#4a5265}#wake tbody th{font-weight:500}.tsu{margin-top:20px}
 .nani{font-size:14px;color:#d8deec;margin-top:4px}
 .stage{position:relative;max-width:520px;margin:0 auto;isolation:isolate}
 .stage svg{display:block;width:100%;height:auto;overflow:visible}
@@ -25,18 +28,21 @@ h1{font-size:clamp(32px,9.2vw,40px);line-height:1.18}
 .gaku{font:900 17px KH,"Noto Sans JP",sans-serif;fill:#fff;paint-order:stroke;stroke:#0c1428;stroke-width:5px;stroke-linejoin:round}
 .gaku tspan{font-size:31px;font-variant-numeric:tabular-nums;fill:var(--ki)}
 .era{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
-.era button{position:relative;margin:0;min-height:56px;padding:7px 52px 7px 12px;background:#22345f;color:#fff;border:1.5px solid #5a6fa3;text-align:left;line-height:1.3;font-size:16px}
+.era button{position:relative;margin:0;min-height:48px;padding:4px 50px 4px 12px;background:#22345f;color:#fff;border:1.5px solid #5a6fa3;text-align:left;line-height:1.3;font-size:16px}
 .era button:hover{background:#2c4176}
 .era b,.era small{display:block;font-weight:900}.era small{font:500 11.5px/1.35 "Noto Sans JP","Hiragino Sans",sans-serif;color:#c9d1e4}
 .era i{position:absolute;right:9px;top:50%;translate:0 -50%;font:700 12px "Noto Sans JP","Hiragino Sans",sans-serif;color:var(--ki)}
-.sa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 8px;max-width:520px;margin:10px auto 0;padding:9px 12px;background:var(--kami);color:var(--sumi);border-radius:6px;font-weight:700;font-size:15px;min-height:62px}
+.sa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 8px;max-width:520px;margin:10px auto 0;padding:5px 12px;background:var(--kami);color:var(--sumi);border-radius:6px;font-weight:700;font-size:15px;min-height:54px}
 .sa b{font:900 34px/1.2 KH,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;color:#c2410c}.sa i{font-style:normal;font-size:19px}
-.oshi{display:none;max-width:520px;margin-inline:auto}
-fieldset{border:0;padding:0;margin:16px auto 0;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0}
-fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-fieldset span{display:grid;place-items:center;min-height:44px;border-radius:6px;background:#22345f;font-weight:700;font-size:14.5px}
-fieldset input:checked+span{background:var(--ki);color:var(--kon)}fieldset input:focus-visible+span{outline:3px solid var(--dai);outline-offset:2px}
+.oshi{max-width:520px;margin-inline:auto}
+.kyori{max-width:520px;margin:10px auto 0}.kyori label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px}.kyori output{font:900 19px KH,"Noto Sans JP",sans-serif;color:var(--ki);font-variant-numeric:tabular-nums}
+.hashi{position:relative}#km{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+#km::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ki) calc(14px + (100% - 28px)*var(--p,.29)),#3b4a72 0)}#km::-moz-range-track{height:10px;border-radius:5px;background:#3b4a72}#km::-moz-range-progress{height:10px;border-radius:5px;background:var(--ki)}
+#km::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:5px solid var(--dai);box-shadow:0 2px 6px #0007}#km::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--dai)}
+#km:focus-visible{outline:3px solid var(--dai);outline-offset:-4px;border-radius:8px}
+#shirushi{position:absolute;pointer-events:none;top:10px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:#fff;left:calc(14px + (100% - 28px)*var(--p))}#shirushi[hidden]{display:none}
+#gyaku{font-size:13.5px;line-height:1.5;margin-top:-4px}#gyaku b{color:var(--ki)}
+.stage .kao{opacity:0;transition:opacity .35s}.miseru .kao{opacity:1}.chu{font-size:12.5px;color:#4a5265;margin-top:8px}
 .top .jouken{color:#c9d1e4;max-width:520px;margin:12px auto 0}
 #okuru{display:inline;width:auto;min-height:0;margin:0 0 0 6px;padding:4px 0;background:none;color:var(--ki);font:700 13px "Noto Sans JP","Hiragino Sans",sans-serif;text-decoration:underline;text-underline-offset:.2em}
 .hyou{max-width:520px;margin:12px auto 0;border:1.5px solid #5a6fa3}.hyou p{margin-top:8px}
@@ -140,8 +146,8 @@ dialog::backdrop{background:#0c1428b8}
 .wa{width:min(46vw,540px);left:auto;right:max(2vw,calc(50vw - 560px));top:auto;bottom:-40px;translate:0}
 }
 @media(min-width:960px){
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto auto auto auto auto 1fr;column-gap:48px;padding-bottom:56px}
-.top>*{grid-column:1;width:100%;margin-inline:0}.top .prline{grid-column:1/3}.top .stage{grid-column:2;grid-row:2/9;max-width:none;align-self:start}h1{font-size:clamp(44px,4.6vw,62px);margin-top:26px}.nani{font-size:16px;margin-bottom:20px}.oshi{display:block}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:repeat(10,auto) 1fr;column-gap:48px;padding-bottom:56px}
+.top>*{grid-column:1;width:100%;margin-inline:0}.top .prline{grid-column:1/3}.top .stage{grid-column:2;grid-row:2/12;max-width:none;align-self:start}h1{font-size:clamp(29px,3.15vw,42px);margin-top:26px}.ninki{margin:0 0 14px}.nani{font-size:16px;margin-bottom:20px}.oshi{display:block}
 #tsugi:not(.itsumo){display:none}footer{padding-bottom:44px!important}.rows:not(.dai1){display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.chips{flex-wrap:wrap}
 #kotae{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}#kotae>:not(#komari){grid-column:1}#komari{grid-column:2;grid-row:1/4;margin:0}
 
