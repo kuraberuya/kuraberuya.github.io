@@ -119,13 +119,14 @@ body.past .rail{opacity:1;visibility:visible}
 .rail a.bn{padding:0;border:0;border-radius:8px;overflow:hidden;margin-top:8px}.rail a.bn:hover{background:none;opacity:.9}.rail a.bn img{display:block;width:100%;height:auto}.rail>img[width="1"]{position:absolute;width:1px;height:1px}
 }
 @media(prefers-reduced-motion:reduce){.rail{transition:none}}
-</style></head><body>
+</style><link rel="stylesheet" href="sub.css?v=20261230a">
+</head><body>
+<div class="ktop"><a href="./"><img src="img/logo.svg" width="190" height="44" alt="くらべる屋データ"></a><nav><a href="./#keisan">計算する</a><a href="./#kiji">記事</a><a href="./#nayami">悩みから探す</a></nav></div>
 <p class="prline">#PR　このページにはアフィリエイト広告を含みます。広告の場所には【PR】と書いています。計算の結果は広告と関係ありません。</p>
-<header><div class="in">
-<div class="brand"><a href="./">くらべる屋データ</a>｜車のお金</div>
+<header class="khead"><div class="in">
 <h1>残クレの<b>据え置き分</b>にも<br>利息はいくら付く？</h1>
 <p class="lead">見積書の4つの数字を入れると、5年後などに払う（または車で返す）残価にかかる利息を、その場で計算します。入力した数字はこの画面の中だけで計算し、どこにも送りません。</p>
-</div></header>
+<img class="kryo" src="img/ryo/annai.webp" width="800" height="800" alt=""></div></header>
 
 <aside class="rail l" aria-label="広告"><span class="tag">【PR】</span><b>満了の前に、<br>今の車の値段を知る</b><p>残価とくらべるなら、買取額の目安があると決めやすくなります。査定の申し込みは無料です。</p><a class="bn" href="https://px.a8.net/svt/ejp?a8mat=4BEFL2+FVK72A+32YG+HWPVL" rel="nofollow sponsored noopener"><img border="0" width="300" height="250" alt="中古車買取カーネクスト" loading="lazy" src="https://www29.a8.net/svt/bgt?aid=261013862960&wid=003&eno=01&mid=s00000014380003008000&mc=1"></a><img border="0" width="1" height="1" loading="lazy" src="https://www13.a8.net/0.gif?a8mat=4BEFL2+FVK72A+32YG+HWPVL" alt=""><a class="bn" href="https://px.a8.net/svt/ejp?a8mat=4BEBOY+912QMA+5TUQ+5YZ75" rel="nofollow sponsored noopener"><img border="0" width="300" height="250" alt="車買取ソコカラ" loading="lazy" src="https://www29.a8.net/svt/bgt?aid=261008818546&wid=003&eno=01&mid=s00000027197001003000&mc=1"></a><img border="0" width="1" height="1" loading="lazy" src="https://www12.a8.net/0.gif?a8mat=4BEBOY+912QMA+5TUQ+5YZ75" alt=""></aside>
 <aside class="rail r" aria-label="自社商品のご案内"><b>くらべる屋の<br>自社商品のご案内です</b><p>返す、乗り換える、買い取るを、自分の見積もりの数字で並べられるExcelシートです（有料）。</p><a href="https://note.com/kuraberu_ya/n/n55aea0697e7f">シートの説明を見る（note）</a><a href="./">ほかのくらべるデータ</a></aside>
@@ -145,7 +146,7 @@ body.past .rail{opacity:1;visibility:visible}
 </div>
 
 <section>
- <h2><small>INPUT</small>見積書の数字を入れる</h2>
+ <h2>見積書の数字を入れる</h2>
  <div class="fields">
   <div class="f"><label for="iLoan">借りる額（割賦元金）</label><p class="hint">車の支払総額から頭金を引いた額。見積書では「割賦元金」などの欄です。</p>
    <div class="row"><input id="iLoan" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next"><span class="unit">円</span></div><div class="echo num" id="eLoan"></div>
@@ -168,7 +169,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>TIMELINE</small>月ごとに積み上がる利息</h2>
+ <h2>月ごとに積み上がる利息</h2>
  <div class="chartbox">
   <svg id="chart" role="img" aria-label="支払いの回数ごとに積み上がる利息の合計のグラフ"></svg>
   <div class="legend"><span><i style="background:var(--yellow)"></i>据え置いた残価の利息</span><span><i style="background:var(--navy2)"></i>返していく分の利息</span><span><i style="background:#fff;border-style:dashed"></i>普通のローンの利息（比較）</span></div>
@@ -177,7 +178,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>COMPARE</small>普通のローンとくらべる</h2>
+ <h2>普通のローンとくらべる</h2>
  <div class="tw"><table class="num"><thead><tr><th></th><th>残クレ<small>満了時に残価を払って買い取る場合</small></th><th>普通のローン<small>同じ額を同じ年率と回数で借り、残価を据え置かない</small></th></tr></thead><tbody>
   <tr><td>毎月の支払額<small>2回目以降の毎月の額</small></td><td id="tP1">-</td><td id="tP2">-</td></tr>
   <tr id="rBon" hidden><td>ボーナス月に足す額<small>両方とも同じ額で計算</small></td><td id="tB1">-</td><td id="tB2">-</td></tr>
@@ -189,7 +190,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>BILL</small>請求のイメージと、年あたりの目安</h2>
+ <h2>請求のイメージと、年あたりの目安</h2>
  <div class="two">
   <div class="card"><h3>請求のイメージ</h3><p class="v num" id="cBill">-</p><p id="cBill2">-</p></div>
   <div class="card"><h3>年あたりにならした利息（目安）</h3><p class="v num" id="cYear">-</p><p id="cYear2">-</p></div>
@@ -198,7 +199,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section aria-label="満了が近い人への案内と広告">
- <h2><small>NEXT</small>満了が近いなら、次に見るところ</h2>
+ <h2>満了が近いなら、次に見るところ</h2>
  <div class="aside"><span class="tag">【PR】</span><p>返す、乗り換える、買い取るのどれにするかは、今の車がいくらで売れるかでも変わります。残価とくらべるために、買取額の目安を先に知っておくと決めやすくなります。査定の申し込みは無料です。</p>
   <p class="links"><span><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL2+FVK72A+32YG+HVFKY" rel="nofollow sponsored noopener">中古車買取カーネクスト</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BEFL2+FVK72A+32YG+HVFKY" alt=""></span><span><a href="https://px.a8.net/svt/ejp?a8mat=4BEBOY+912QMA+5TUQ+5YRHE" rel="nofollow sponsored noopener">ソコカラ</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BEBOY+912QMA+5TUQ+5YRHE" alt=""></span></p></div>
  <div class="aside"><p>くらべる屋の自社商品のご案内です。返す、乗り換える、買い取るを、自分の見積もりの数字で並べられるExcelシートを用意しています（有料）。このページの計算だけで足りる人は、使わなくて大丈夫です。</p>
@@ -206,7 +207,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>CHECK</small>見積書の数字と照らし合わせる（あれば）</h2>
+ <h2>見積書の数字と照らし合わせる（あれば）</h2>
  <div class="fields">
   <div class="f"><label for="iQPay">見積書の毎月の支払額</label><p class="hint">初回や最終回ではなく、2回目以降の毎月の額。</p>
    <div class="row"><input id="iQPay" type="text" inputmode="numeric" autocomplete="off"><span class="unit">円</span></div><div class="echo num" id="eQPay"></div></div>
@@ -217,7 +218,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>EXAMPLE</small>入力例と結果の例（サンプル表示）</h2>
+ <h2>入力例と結果の例（サンプル表示）</h2>
  <p class="cap" style="margin-top:0">記事と同じ条件の見本です。上の入力を変えても、この表は変わりません。</p>
  <div class="tw"><table class="num"><thead><tr><th>入れた数字（架空の条件）</th><th></th></tr></thead><tbody>
   <tr><td>借りる額（割賦元金）</td><td>6,000,000円</td></tr><tr><td>残価（最終回に据え置く額）</td><td>3,000,000円</td></tr><tr><td>実質年率</td><td>4.9%</td></tr><tr><td>支払回数</td><td>60回（頭金とボーナス払いなし）</td></tr>
@@ -232,7 +233,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>LIMITS</small>この計算が合わない場合</h2>
+ <h2>この計算が合わない場合</h2>
  <ul class="pts">
   <li>ボーナス払いの利息のかけ方が契約で違う（この計算は、ボーナス月の加算額も毎月と同じ月利で計算します）</li>
   <li>途中で繰り上げ返済、乗り換え、解約などの精算をする</li>
@@ -244,7 +245,7 @@ body.past .rail{opacity:1;visibility:visible}
 </section>
 
 <section>
- <h2><small>HOW</small>計算のしかた</h2>
+ <h2>計算のしかた</h2>
  <ul class="pts num">
   <li>月利 r＝実質年率÷12</li>
   <li>据え置き分の利息（毎月）＝残価×r</li>
@@ -263,6 +264,9 @@ body.past .rail{opacity:1;visibility:visible}
  <a class="back" id="noteLink" href="https://note.com/kuraberu_ya/n/n04b8aa598184">この計算の解説記事を読む（note）</a>
 </div>
 </main>
+<footer class="kfoot"><p class="shime">あなたの条件なら、どっち？</p>
+<p class="sns"><a href="https://note.com/kuraberu_ya">note</a><a href="https://www.instagram.com/kuraberu.ya/">Instagram</a><a href="https://www.tiktok.com/@kuraberu_ya">TikTok</a><a href="https://www.threads.com/@kuraberu.ya">Threads</a><a href="https://x.com/kuraberu_ya">X</a></p>
+<p>くらべる屋データ　条件をそろえて車のお金をくらべるデータ置き場。【PR】と書いた場所はアフィリエイト広告です。</p><p><a href="./">トップへ戻る</a>　<a href="about.html">運営者と連絡先</a></p></footer>
 
 <div class="dock num" id="dock" aria-hidden="true"><span>据え置き分の利息（概算）</span><b id="dVal">-</b></div>
 
