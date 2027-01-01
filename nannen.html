@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><script async src="https://www.googletagmanager.com/gtag/js?id=G-XRHMNN09KC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XRHMNN09KC");</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>うちの車、あと何年？ 5年乗るか、いま買い替えるかを計算｜くらべる屋</title>
+<link rel="canonical" href="https://kuraberuya.com/nannen.html"><meta name="description" content="いまの車の種類と年数、走る距離を入れると、あと5年乗る場合と新車に替える場合の総額、月あたりの額、修理代がいくらまでなら乗るかの目安が分かります。">
+<meta property="og:title" content="うちの車、あと何年？｜くらべる屋"><meta property="og:description" content="あと5年乗るか、いま買い替えるか。修理代がいくらまでなら乗るかの目安も分かります。"><meta property="og:type" content="website"><meta property="og:url" content="https://kuraberuya.com/nannen.html"><meta property="og:image" content="https://kuraberuya.com/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="sub.css?v=20261230a">
+<style>
+@font-face{font-family:KN;src:url(img/kh-nannen.woff2?v=20270101b) format("woff2");font-weight:900;font-display:swap}
+body{margin:0}h1,h2,.kuro,.yama b,.sen b{font-family:KN,"Noto Sans JP","Hiragino Sans",sans-serif;font-weight:900}
+.khead .lead{max-width:30em}main{margin:0 auto;padding-top:22px}
+.rei{display:flex;gap:8px;margin:0 0 18px}.rei button,.seg button{flex:1;min-height:48px;border:1.5px solid #b9c0cc;border-radius:6px;background:#fff;color:#14213f;font-family:inherit;font-weight:700;font-size:15px;line-height:1.35;padding:6px 4px;cursor:pointer}
+.rei button{background:#fff1c4;border-color:#f0d891;font-size:14px}.rei small{display:block;font-weight:400;font-size:12.5px}
+.seg{display:flex;gap:8px}.seg button[aria-pressed=true]{background:#14213f;border-color:#14213f;color:#fff}
+.ire{display:grid;gap:22px}.ire>div>p{margin:0 0 7px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ire output{font-size:20px;font-weight:900}
+.hint{font-size:13px;color:#4a5265;margin:7px 0 0!important;font-weight:400!important;line-height:1.6}
+.ire input[type=range]{margin:-4px 0 -8px;display:block}input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff7a1a;touch-action:pan-y}
+.gaku{display:flex;align-items:center;gap:8px}.gaku input{width:7.5em;height:48px;font-size:18px;text-align:right;padding:8px 10px}.gaku button{margin-left:auto;min-height:44px;border:0;background:none;color:#14213f;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+#kotae{margin-top:34px;background:#14213f;color:#fff;border-radius:10px;padding:22px 16px 20px}
+.kuro{font-size:clamp(22px,6.2vw,31px);line-height:1.4;margin:0;text-align:center;text-wrap:balance;word-break:auto-phrase}.kuro em{font-style:normal;display:inline-block;color:#f7c948}.soe{margin:8px 0 0;text-align:center;font-size:14.5px;color:#d8deec;text-wrap:pretty}
+.yama{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;max-width:460px;margin:16px auto 0;text-align:center}
+.yama b{display:block;font-size:clamp(25px,7.4vw,34px);line-height:1.15;color:#f7c948}.yama b i{font-style:normal;font-size:.58em}.yama span{display:block;font-size:13px;color:#d8deec}.yama img{display:block;width:78%;max-width:170px;height:auto;margin:6px auto -5px;position:relative}
+.satsu{border-radius:3px 3px 0 0;background:repeating-linear-gradient(#e9dfbd 0 5px,#b9ad85 5px 6px);transition:height .35s}.naosi{background:repeating-linear-gradient(#ffb27a 0 5px,#c9671f 5px 6px);transition:height .35s;border-radius:3px 3px 0 0}.naosi[style*="height: 0"]{display:none}.naosi+.satsu{border-radius:0}
+.ashi{border-top:4px solid #f7c948;padding-top:7px;font-weight:700;font-size:15px!important;color:#fff!important}
+.sen{background:#fff;color:#14213f;border-radius:8px;padding:16px 14px 14px;margin-top:20px}.sen>p{margin:0;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15.5px}.sen output{font-size:21px;font-weight:900;white-space:nowrap}
+.obi{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:2px 9px 0;font-size:12px;font-weight:700;line-height:26px;text-align:center}.obi i{font-style:normal;overflow:hidden;white-space:nowrap}.obi i:nth-child(1){background:#bfe3cf}.obi i:nth-child(2){background:#f7e3a1}.obi i:nth-child(3){background:#f4b9a5}
+.sen .kai{display:block;font-weight:400;margin:12px 0 0;font-size:15px;line-height:1.75}.kai b{font-size:1.1em}
+.tsuki{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:15px;font-variant-numeric:tabular-nums}.tsuki th,.tsuki td{padding:10px 6px;text-align:right;border-bottom:1px solid #d9dde3}.tsuki th:first-child{text-align:left}.tsuki thead th{white-space:nowrap}.tsuki tbody th{background:none;color:inherit;font-weight:700}.tsuki tfoot td,.tsuki tfoot th{font-weight:900;background:#fff1c4;color:#14213f}
+details{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #d9dde3;margin-top:14px;padding:0 16px}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:20px}details[open] summary:after{content:"－"}details .ire{padding:6px 0 20px}details ul{padding-left:1.2em;margin:4px 0 18px;font-size:15px}
+.michi a{display:block;padding:15px 0;border-bottom:1px solid #d9dde3;font-weight:700;text-decoration:none}.michi a small{display:block;font-weight:400;color:#4a5265;font-size:14px}.michi a:after{content:none}
+#doko{position:fixed;inset:auto 0 0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0c1428;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:14px;text-decoration:none;line-height:1.35;transition:translate .25s}#doko b{white-space:nowrap;color:#f7c948;font-size:17px}#doko[hidden]{display:flex;translate:0 110%;visibility:hidden}#doko span:last-child{flex:none;background:#f7c948;color:#14213f;font-weight:700;border-radius:5px;padding:9px 13px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+@media(max-width:350px){.yama{gap:10px}.yama span{font-size:12px}.sen>p{font-size:14px}}
+@media(min-width:900px){main{max-width:1040px}.ktop,.khead,.kfoot{padding-inline:max(16px,calc(50vw - 504px))}.khead{padding-block:22px 34px}.khead .in{min-height:0;padding:0}.kumi{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:start}#kotae{margin-top:0;position:sticky;top:16px;padding:26px 24px}#doko{display:none!important}.ire{gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ktop"><a href="./"><img src="img/logo.svg" width="190" height="44" alt="くらべる屋データ"></a><nav><a href="./#keisan">計算する</a><a href="./#kiji">記事</a><a href="./#nayami">悩みから探す</a></nav></div>
+<header class="khead"><div class="in"><h1>うちの車、あと何年？</h1><p class="lead">あと5年乗る場合と、いま新車に買い替える場合。同じ条件で、5年の総額をくらべます。</p></div></header>
+<main>
+<div class="kumi"><div>
+<div class="rei"><button type="button" data-rei="1">動画の1話の例<small>8年乗った軽</small></button><button type="button" data-rei="2">動画の2話の例<small>10年乗ったミニバン</small></button></div>
+<div class="ire">
+<div><p id="l1">いまの車</p><div class="seg" role="group" aria-labelledby="l1" data-k="kind"><button type="button" value="kei">軽自動車</button><button type="button" value="com">小さい<br>普通車</button><button type="button" value="van">ミニバン、<br>SUV</button></div><p class="hint" id="kindh"></p></div>
+<div><p><label for="age">新車から何年たった？</label><output id="ageo" for="age"></output></p><input id="age" type="range" min="3" max="13" step="1"></div>
+<div><p><label for="km">1年に走る距離</label><output id="kmo" for="km"></output></p><input id="km" type="range" min="3000" max="20000" step="1000"></div>
+<div><p><label for="uru">いま売れる額</label></p><div class="gaku"><input id="uru" type="number" inputmode="decimal" min="0" max="1000" step="0.1"><span>万円</span><button type="button" id="ukesu" hidden>平均に戻す</button></div><p class="hint" id="uruh"></p></div>
+<div><p id="l2">次の車（新車）</p><div class="seg" role="group" aria-labelledby="l2" data-k="next"><button type="button" value="kei">軽自動車</button><button type="button" value="com">小さい<br>3列の車</button><button type="button" value="van">ミニバン</button></div><p class="hint" id="nexth"></p></div>
+</div>
+<details><summary>くわしい条件を変える</summary><div class="ire">
+<div><p id="l3">次の車検</p><div class="seg" role="group" aria-labelledby="l3" data-k="soon"><button type="button" value="1">1年以内に来る</button><button type="button" value="0">1年後か、もっと先</button></div><p class="hint">1年以内に来る車は、5年の間に車検が3回になります。</p></div>
+<div><p><label for="price">次の車の支払総額</label></p><div class="gaku"><input id="price" type="number" inputmode="decimal" min="50" max="2000" step="0.1"><span>万円</span></div><p class="hint">見積書の「支払総額」を入れると、近い計算になります。</p></div>
+<div><p><label for="tsugi5">次の車を5年後に売る額</label></p><div class="gaku"><input id="tsugi5" type="number" inputmode="decimal" min="0" max="2000" step="0.1"><span>万円</span></div></div>
+<div><p><label for="ato5">いまの車を5年後に売る額</label></p><div class="gaku"><input id="ato5" type="number" inputmode="decimal" min="0" max="1000" step="0.1"><span>万円</span></div></div>
+<div><p><label for="nen">いまの車のカタログ燃費</label></p><div class="gaku"><input id="nen" type="number" inputmode="decimal" min="4" max="40" step="0.1"><span>km/L</span></div></div>
+<div><p><label for="gas">ガソリン1Lの値段</label></p><div class="gaku"><input id="gas" type="number" inputmode="numeric" min="100" max="300"><span>円</span></div></div>
+</div></details>
+</div>
+<section id="kotae" aria-label="計算の結果"><p class="kuro" id="kuro" aria-live="polite"></p><p class="soe" id="soe"></p>
+<div class="yama"><div><b id="ga"></b><span id="ma"></span><img id="ia" alt="" width="480" height="300"><div class="naosi" id="na"></div><div class="satsu" id="sa"></div><span class="ashi">あと5年乗る</span></div><div><b id="gb"></b><span id="mb"></span><img id="ib" alt="" width="480" height="300"><div class="satsu" id="sb"></div><span class="ashi">いま買い替える</span></div></div>
+<div class="sen"><p><label for="rep">これからの修理代（5年の合計）</label><output id="repo" for="rep"></output></p><input id="rep" type="range" min="0" max="150" step="5" value="0"><div class="obi" id="obi" aria-hidden="true"><i></i><i></i><i></i></div><p class="kai" id="kai"></p></div>
+</section></div>
+<h2>5年の中身</h2>
+<table class="tsuki"><thead><tr><th>万円</th><th>あと5年乗る</th><th>買い替える</th></tr></thead><tbody id="naka"></tbody><tfoot id="goukei"></tfoot></table>
+<p class="hint">「高く売れた場合」は、別の買取の実績で高めに売れた例を使った計算です。</p>
+<h2>決める前に</h2>
+<ul><li><b>もう払った修理代は、数えません。</b>比べるのは、これから払う分だけです。</li><li>修理の見積もりをもらったら「ほかに、2〜3年で直しそうな所は？」と聞いて、足した額で見てください。</li><li>故障した車は、売れる額も下がることがあります。先に査定の額を聞くと、この計算の幅が縮まります。</li><li>ブレーキやタイヤなど、安全にかかわる所は、額に関係なく直すか、乗るのをやめてください。</li></ul>
+<details><summary>計算の条件と、数字の出どころ</summary><ul>
+<li>どちらも5年乗って、最後に売ります。ローンの利息、駐車場、車両保険、補助金は入れていません。</li>
+<li>いまの車の例：軽はN-BOX、小さい普通車はシエンタ（1.5Lガソリン）、ミニバンとSUVはノア（2.0Lガソリン）。どれも2WDです。お使いの車とは、燃費も売れる額も変わります。</li>
+<li>次の車の例：N-BOX（本体176.88万円）、シエンタ ハイブリッドG（287.43万円）、ノア ハイブリッドS-G（370.04万円）。諸費用は軽8万円、ほかは10万円と仮に置きました。</li>
+<li>売る額の平均：ガリバーの年式ごとの査定の平均（2026年12月）。15年目から先の額は仮の数字です。走った距離の差は入れていません。</li>
+<li>高く売れた例：軽はネクステージ、ミニバンはMOTAの実績から。ほかの年数と小さい普通車は、その割合などから置いた仮の額です。</li>
+<li>ガソリンは1L 170円、燃費はカタログ（WLTC）の85%。</li>
+<li>車検：軽は実際の総額の真ん中、普通車は販売店の料金に税と自賠責を足した額で、古い車の部品代は入れていません。</li>
+<li>自動車税は、6年目までの車は2019年10月からの安い額です。14年目からの上がる分も入れました。13年目からの車検の重量税も上がります。ハイブリッド車は、上がらない車があります。</li>
+<li>任意保険は平均の額、オイルは年1万円、タイヤは4万kmごとに1回。新車の大きな修理は、保証があるので0円と置きました。</li>
+<li>動画「うちの車、あと何年？」と同じ置き方です。数字は2027年1月1日に確かめました。</li></ul></details>
+<h2>次に見るなら</h2>
+<div class="michi"><a href="zancre-suekioki.html">ローンや残クレで買うなら、利息も計算する<small>この計算に入っていない利息が分かります</small></a><a href="./">次の車の、税金と燃料代をくらべる<small>50車種から2台をえらべます</small></a><a href="https://note.com/kuraberu_ya/n/n626a1f3c94a1">13年たった軽、税金で買い替え？<small>上がる額と、買い替えの額を並べた記事</small></a><a href="https://www.instagram.com/kuraberu.ya/">動画「うちの車、あと何年？」を見る<small>Instagram</small></a></div>
+</main>
+<a id="doko" href="#kotae" hidden><span>乗る <b id="da"></b>　替える <b id="db"></b></span><span>結果を見る</span></a>
+<footer class="kfoot"><p class="shime">あなたの条件なら、どっち？</p>
+<p class="sns"><a href="https://note.com/kuraberu_ya">note</a><a href="https://www.instagram.com/kuraberu.ya/">Instagram</a><a href="https://www.tiktok.com/@kuraberu_ya">TikTok</a><a href="https://www.threads.com/@kuraberu.ya">Threads</a><a href="https://x.com/kuraberu_ya">X</a></p>
+<p>くらべる屋データ　条件をそろえて車のお金をくらべるデータ置き場。</p><p><a href="./">トップへ戻る</a>　<a href="about.html">運営者と連絡先</a></p></footer>
+<script src="nannen.js?v=20270101b"></script>
+<script>
+const $=i=>document.getElementById(i),R=Math.round,F={kind:'kei',age:8,km:10000,uru:null,next:'kei',soon:0,gas:170,price:null,ato5:null,tsugi5:null,nen:null};let S={...F},rep=0;
+const man=v=>'約'+R(v)+'万円',tsu=v=>R(v)<0?'売る額が上回ります':'月にすると約'+(v/60).toFixed(1)+'万円',d1=v=>+v.toFixed(1);
+function kaku(){
+ const r=keisan(S),a=r.noru+rep,b=r.kae,d=R(b)-R(a),dh=R(r.kaeH)-R(r.noruH+rep),hi=R(r.kae)-R(r.noru),lo=Math.min(hi,R(r.kaeH)-R(r.noruH));
+ document.querySelectorAll('.seg').forEach(g=>[...g.children].forEach(x=>x.setAttribute('aria-pressed',x.value==S[g.dataset.k])));
+ $('age').value=S.age;$('ageo').textContent=S.age+'年';$('km').value=S.km;$('kmo').textContent=S.km.toLocaleString()+'km';$('rep').value=rep;$('repo').textContent=rep?rep+'万円':'0円';
+ const put=(i,v,h)=>{if(document.activeElement!=$(i))$(i).value=v??'';$(i).placeholder=h};
+ put('uru',S.uru,d1(av(S.kind,S.age)));put('price',S.price,d1(TSUGI[S.next].p));put('tsugi5',S.tsugi5,d1(r.s5));put('ato5',S.ato5,d1(r.u5));put('nen',S.nen,CAR[S.kind].nen);put('gas',S.gas==170?null:S.gas,170);
+ $('ukesu').hidden=S.uru==null;$('uruh').textContent=S.uru==null?'空のままなら、査定の平均（約'+R(r.u)+'万円）で計算します。査定の額があれば入れてください。':'入れた額で計算しています。答えの幅が縮まります。';
+ $('kindh').textContent={kei:'N-BOXの例です。',com:'シエンタ（ガソリン）の例です。ほかの車は、燃費も売れる額も違います。',van:'ノア（ガソリン）の例です。SUVは、燃費も売れる額も違います。'}[S.kind];
+ $('nexth').textContent=TSUGI[S.next].n+'、支払総額 約'+R(r.p)+'万円の例。';
+ // 言い切らない。平均と高い例で答えが割れる時は、そう書く
+ const sa=x=>'約'+Math.abs(x)+'万円',near=Math.abs(d)<10;
+ $('kuro').innerHTML=rep<lo||hi<rep?(near?'この条件では、<em>ほぼ同じ</em>見込み':`この条件では、${d>0?'乗り続ける':'買い替える'}ほうが<em>${sa(d)}</em>少ない見込み`):`平均の額で売れるなら、${near?'<em>ほぼ同じ</em>':(d>0?'乗り続ける':'買い替える')+`ほうが<em>${sa(d)}</em>少ない`}見込み`;
+ $('soe').textContent=rep<lo||hi<rep?(d?`5年の差を月にすると、約${(Math.abs(d)/60).toFixed(1)}万円です。`:'5年の総額の差は、1万円もありません。'):`ただし、売れる額しだいです。${S.uru==null?'どちらの車も':'次の車が'}高く売れると、替えるほうが${sa(dh)}少ない見込みです。`;if(!rep)$('soe').textContent+='これからの修理が0円の時の答えです。下で足せます。';
+ // 売る額のほうが大きい時は「残る」と書き、月の額は出さない
+ const gk=v=>R(v)<0?`約${-R(v)}<i>万円 残る</i>`:`約${R(v)}<i>万円</i>`,ms=v=>R(v)<0?-R(v)+'万残る':R(v)+'万';$('ga').innerHTML=gk(a);$('gb').innerHTML=gk(b);$('ma').textContent=tsu(a);$('mb').textContent=tsu(b);$('da').textContent=ms(a);$('db').textContent=ms(b);
+ const m=150/Math.max(a,b,1),h=(i,v)=>$(i).style.height=Math.max(0,v*m).toFixed(0)+'px';h('sa',r.noru);h('na',rep);h('sb',b);
+ for(const[i,g]of[['ia',CAR[S.kind].g],['ib',TSUGI[S.next].g]])if(!$(i).src.endsWith(g+'.webp'))$(i).src='img/kuruma/'+g+'.webp';
+ const c=x=>Math.min(150,Math.max(0,x))/1.5,w=[c(lo),c(hi)-c(lo),100-c(hi)];[...$('obi').children].forEach((e,i)=>{e.style.width=w[i]+'%';e.textContent=w[i]<16?'':i==1&&w[i]<30?'しだい':['乗る','売れる額しだい','替える'][i]});
+ $('kai').innerHTML=hi<=0?'この条件では、修理がなくても、替えるほうが少ない見込みです。':lo<=0?`修理がなくても、高く売れるなら替えるほうが少ない見込みです。平均の額で売れるなら、<b>約${R(hi)}万円</b>を超える修理が、替える目安です。`:R(hi)-R(lo)<3?`この条件では、これからの修理が<b>約${R(hi)}万円</b>を超えたら、替える目安です。`:`この条件では、これからの修理が<b>約${R(lo)}万円</b>までなら乗る、<b>約${R(hi)}万円</b>を超えたら替える目安です。その間は、売れる額しだいです。`;
+ const n=x=>{const v=R(x*10)/10;return v?(v<0?'−':'')+Math.abs(v).toFixed(1):'0'};
+ $('naka').innerHTML=[['次の車を買う','kau'],['いまの車を売る','uru'],['ガソリン','gas'],['毎年の税金','zei'],['任意保険、オイル','hoken'],['車検','sk'],['12か月点検','ten'],['タイヤ','tire'],['これからの修理','rep'],['5年後に売る','ato']].map(([l,k])=>`<tr><th scope="row">${l}</th><td>${n(k=='rep'?rep:r.A[k])}</td><td>${n(k=='rep'?0:r.B[k])}</td></tr>`).join('');
+ $('goukei').innerHTML=`<tr><th scope="row">合計</th><td>${n(a)}</td><td>${n(b)}</td></tr><tr><th scope="row">高く売れた場合</th><td>${n(r.noruH+rep)}</td><td>${n(r.kaeH)}</td></tr>`;
+}
+const ev=(n,p)=>window.gtag&&gtag('event',n,p);let sent={};const once=(n,p)=>{if(!sent[n]){sent[n]=1;ev(n,p)}};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b){const k=b.parentNode.dataset.k;S[k]=k=='soon'?+b.value:b.value;if(k=='kind')S.uru=S.ato5=S.nen=null;if(k=='next')S.price=S.tsugi5=null;once('nannen_input');kaku()}
+ const x=e.target.closest('[data-rei]');if(x){S={...F,...(x.dataset.rei==2?{kind:'van',age:10,next:'van'}:{})};rep=0;ev('nannen_rei',{wa:x.dataset.rei});kaku();$('kotae').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}});
+$('ukesu').onclick=()=>{S.uru=null;$('uru').value='';kaku()};
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i=='rep')rep=+t.value;else if(i=='age'){S.age=+t.value;S.uru=S.ato5=null}else if(i=='km')S.km=+t.value;else if(i in S){const v=t.value===''?null:+t.value;if(v!=null&&!(v>=+t.min&&v<=+t.max))return;S[i]=i=='gas'?v??170:v}once(i=='rep'?'nannen_shuri':'nannen_input');kaku()});
+const q=new URLSearchParams(location.search).get('rei');if(q==2)S={...F,kind:'van',age:10,next:'van'};
+kaku();new IntersectionObserver(e=>$('doko').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0).observe($('kotae'));
+</script></body></html>
