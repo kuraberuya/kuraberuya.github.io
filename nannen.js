@@ -25,7 +25,7 @@ function keisan(o){ // o: kind age km uru next soon price ato5 tsugi5 nen gas
   const B={kau:t.p*k,uru:-u,gas:gas(t.nen),zei:t.tz*5,hoken:(t.hoken+1)*5,sk:t.s+t.f,ten:t.ten*3,tire:t.tire*kai};
   const sum=x=>Object.values(x).reduce((p,q)=>p+q,0),na=sum(A),nb=sum(B);
   // 平均で売れた時と、高く売れた時。額を入れてもらった所は、その額のまま動かさない
-  const uh=o.uru!=null?u:u*bai(o.kind,o.age),u5h=o.uru!=null||o.ato5!=null?u5:u5*(c.yasui&&o.age<=4?c.hi:c.hi5);
+  const uh=o.uru!=null?u:u*bai(o.kind,o.age),u5h=o.uru!=null||o.ato5!=null?u5:Math.min(u5*(c.yasui&&o.age<=4?c.hi:c.hi5),u5+uh-u); // 5年後の上乗せは、いまの上乗せより大きくしない
   const r={A:{...A,ato:-u5},B:{...B,ato:-s5},noru:na-u5,kae:nb-s5,noruH:na-u5h,kaeH:nb+u-uh-s5h,u,u5,s5,p:t.p*k};
   r.hi=r.kae-r.noru;r.lo=Math.min(r.hi,r.kaeH-r.noruH);return r;
 }
