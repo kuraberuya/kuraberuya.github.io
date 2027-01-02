@@ -20,13 +20,13 @@ function keisan(o){ // o: kind age km uru next soon price ato5 tsugi5 nen gas
   let sk=0;for(let i=0;i<(o.soon?3:2);i++,a+=2)sk+=c.sk?c.sk[Math.min(Math.max(a,3),13)]+.112:5.182+1.856+c.w[a>=13?1:0];
   let zei=0;for(let i=1;i<=5;i++)zei+=c.t[o.age+i>13?1:0]-(o.age<=6?c.yasui||0:0);
   const u=o.uru??av(o.kind,o.age),u5=o.ato5??Math.min(u,av(o.kind,o.age+5)*u/av(o.kind,o.age));
-  const k=(o.price??t.p)/t.p,s5=o.tsugi5??t.u[0]*k,ue=t.u[1]/t.u[0];
+  const k=(o.price??t.p)/t.p,s5=o.tsugi5??t.u[0]*k,s5h=o.tsugi5??t.u[1]*k;
   const A={kau:0,uru:0,gas:gas(o.nen??c.nen),zei,hoken:(c.hoken+1)*5,sk,ten:c.ten*2,tire:c.tire*kai};
   const B={kau:t.p*k,uru:-u,gas:gas(t.nen),zei:t.tz*5,hoken:(t.hoken+1)*5,sk:t.s+t.f,ten:t.ten*3,tire:t.tire*kai};
   const sum=x=>Object.values(x).reduce((p,q)=>p+q,0),na=sum(A),nb=sum(B);
-  // 平均で売れた時と、高く売れた時。いまの額を入れてもらった時は、次の車の5年後だけを動かす
-  const uh=o.uru!=null?u:u*bai(o.kind,o.age),u5h=o.uru!=null||o.ato5!=null?u5:u5*(c.yasui&&o.age<=4?c.hi:c.hi5);
-  const r={A:{...A,ato:-u5},B:{...B,ato:-s5},noru:na-u5,kae:nb-s5,noruH:na-u5h,kaeH:nb+u-uh-s5*ue,u,u5,s5,p:t.p*k};
+  // 平均で売れた時と、高く売れた時。額を入れてもらった所は、その額のまま動かさない
+  const uh=o.uru!=null?u:u*bai(o.kind,o.age),u5h=o.uru!=null||o.ato5!=null?u5:Math.min(u5*(c.yasui&&o.age<=4?c.hi:c.hi5),u5+uh-u); // 5年後の上乗せは、いまの上乗せより大きくしない
+  const r={A:{...A,ato:-u5},B:{...B,ato:-s5},noru:na-u5,kae:nb-s5,noruH:na-u5h,kaeH:nb+u-uh-s5h,u,u5,s5,p:t.p*k};
   r.hi=r.kae-r.noru;r.lo=Math.min(r.hi,r.kaeH-r.noruH);return r;
 }
 if(typeof module!='undefined')module.exports={keisan,CAR,TSUGI};

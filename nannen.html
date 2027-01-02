@@ -5,7 +5,7 @@
 <meta property="og:title" content="うちの車、あと何年？｜くらべる屋"><meta property="og:description" content="あと5年乗るか、いま買い替えるか。修理代がいくらまでなら乗るかの目安も分かります。"><meta property="og:type" content="website"><meta property="og:url" content="https://kuraberuya.com/nannen.html"><meta property="og:image" content="https://kuraberuya.com/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="sub.css?v=20261230a">
 <style>
-@font-face{font-family:KN;src:url(img/kh-nannen.woff2?v=20270101b) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:KN;src:url(img/kh-nannen.woff2?v=20270102b) format("woff2");font-weight:900;font-display:swap}
 body{margin:0}h1,h2,.kuro,.yama b,.sen b{font-family:KN,"Noto Sans JP","Hiragino Sans",sans-serif;font-weight:900}
 .khead .lead{max-width:30em}main{margin:0 auto;padding-top:22px}
 .rei{display:flex;gap:8px;margin:0 0 18px}.rei button,.seg button{flex:1;min-height:48px;border:1.5px solid #b9c0cc;border-radius:6px;background:#fff;color:#14213f;font-family:inherit;font-weight:700;font-size:15px;line-height:1.35;padding:6px 4px;cursor:pointer}
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 <details><summary>くわしい条件を変える</summary><div class="ire">
 <div><p id="l3">次の車検</p><div class="seg" role="group" aria-labelledby="l3" data-k="soon"><button type="button" value="1">1年以内に来る</button><button type="button" value="0">1年後か、もっと先</button></div><p class="hint">1年以内に来る車は、5年の間に車検が3回になります。</p></div>
 <div><p><label for="price">次の車の支払総額</label></p><div class="gaku"><input id="price" type="number" inputmode="decimal" min="50" max="2000" step="0.1"><span>万円</span></div><p class="hint">見積書の「支払総額」を入れると、近い計算になります。</p></div>
-<div><p><label for="tsugi5">次の車を5年後に売る額</label></p><div class="gaku"><input id="tsugi5" type="number" inputmode="decimal" min="0" max="2000" step="0.1"><span>万円</span></div></div>
+<div><p><label for="tsugi5">次の車を5年後に売る額</label></p><div class="gaku"><input id="tsugi5" type="number" inputmode="decimal" min="0" max="2000" step="0.1"><span>万円</span></div><p class="hint" id="tsugi5h"></p></div>
 <div><p><label for="ato5">いまの車を5年後に売る額</label></p><div class="gaku"><input id="ato5" type="number" inputmode="decimal" min="0" max="1000" step="0.1"><span>万円</span></div></div>
 <div><p><label for="nen">いまの車のカタログ燃費</label></p><div class="gaku"><input id="nen" type="number" inputmode="decimal" min="4" max="40" step="0.1"><span>km/L</span></div></div>
 <div><p><label for="gas">ガソリン1Lの値段</label></p><div class="gaku"><input id="gas" type="number" inputmode="numeric" min="100" max="300"><span>円</span></div></div>
@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </section></div>
 <h2>5年の中身</h2>
 <table class="tsuki"><thead><tr><th>万円</th><th>あと5年乗る</th><th>買い替える</th></tr></thead><tbody id="naka"></tbody><tfoot id="goukei"></tfoot></table>
-<p class="hint">「高く売れた場合」は、別の買取の実績で高めに売れた例を使った計算です。</p>
+<p class="hint"><span id="takah">「高く売れた場合」は、別の買取の実績で高めに売れた例を使った計算です。</span>売れる額を自分で入れた所は、その額のまま計算します。</p>
 <h2>決める前に</h2>
 <ul><li><b>もう払った修理代は、数えません。</b>比べるのは、これから払う分だけです。</li><li>修理の見積もりをもらったら「ほかに、2〜3年で直しそうな所は？」と聞いて、足した額で見てください。</li><li>故障した車は、売れる額も下がることがあります。先に査定の額を聞くと、この計算の幅が縮まります。</li><li>ブレーキやタイヤなど、安全にかかわる所は、額に関係なく直すか、乗るのをやめてください。</li></ul>
 <details><summary>計算の条件と、数字の出どころ</summary><ul>
@@ -81,23 +81,24 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 <footer class="kfoot"><p class="shime">あなたの条件なら、どっち？</p>
 <p class="sns"><a href="https://note.com/kuraberu_ya">note</a><a href="https://www.instagram.com/kuraberu.ya/">Instagram</a><a href="https://www.tiktok.com/@kuraberu_ya">TikTok</a><a href="https://www.threads.com/@kuraberu.ya">Threads</a><a href="https://x.com/kuraberu_ya">X</a></p>
 <p>くらべる屋データ　条件をそろえて車のお金をくらべるデータ置き場。</p><p><a href="./">トップへ戻る</a>　<a href="about.html">運営者と連絡先</a></p></footer>
-<script src="nannen.js?v=20270101b"></script>
+<script src="nannen.js?v=20270102b"></script>
 <script>
 const $=i=>document.getElementById(i),R=Math.round,F={kind:'kei',age:8,km:10000,uru:null,next:'kei',soon:0,gas:170,price:null,ato5:null,tsugi5:null,nen:null};let S={...F},rep=0;
 const man=v=>'約'+R(v)+'万円',tsu=v=>R(v)<0?'売る額が上回ります':'月にすると約'+(v/60).toFixed(1)+'万円',d1=v=>+v.toFixed(1);
 function kaku(){
- const r=keisan(S),a=r.noru+rep,b=r.kae,d=R(b)-R(a),dh=R(r.kaeH)-R(r.noruH+rep),hi=R(r.kae)-R(r.noru),lo=Math.min(hi,R(r.kaeH)-R(r.noruH));
+ const r=keisan(S),a=r.noru+rep,b=r.kae,d=R(b)-R(a),dh=R(r.kaeH)-R(r.noruH+rep),hi=R(r.kae)-R(r.noru),lo=Math.min(hi,R(r.kaeH)-R(r.noruH)),kime=rep<lo||hi<rep||lo==hi,ugo=Math.abs(r.noruH-r.noru)+Math.abs(r.kaeH-r.kae)>.01;
  document.querySelectorAll('.seg').forEach(g=>[...g.children].forEach(x=>x.setAttribute('aria-pressed',x.value==S[g.dataset.k])));
  $('age').value=S.age;$('ageo').textContent=S.age+'年';$('km').value=S.km;$('kmo').textContent=S.km.toLocaleString()+'km';$('rep').value=rep;$('repo').textContent=rep?rep+'万円':'0円';
  const put=(i,v,h)=>{if(document.activeElement!=$(i))$(i).value=v??'';$(i).placeholder=h};
  put('uru',S.uru,d1(av(S.kind,S.age)));put('price',S.price,d1(TSUGI[S.next].p));put('tsugi5',S.tsugi5,d1(r.s5));put('ato5',S.ato5,d1(r.u5));put('nen',S.nen,CAR[S.kind].nen);put('gas',S.gas==170?null:S.gas,170);
  $('ukesu').hidden=S.uru==null;$('uruh').textContent=S.uru==null?'空のままなら、査定の平均（約'+R(r.u)+'万円）で計算します。査定の額があれば入れてください。':'入れた額で計算しています。答えの幅が縮まります。';
+ $('tsugi5h').textContent=S.tsugi5==null?'空のままなら、平均と高く売れた例の2つで計算します。':'入れた額のまま計算しています。';
  $('kindh').textContent={kei:'N-BOXの例です。',com:'シエンタ（ガソリン）の例です。ほかの車は、燃費も売れる額も違います。',van:'ノア（ガソリン）の例です。SUVは、燃費も売れる額も違います。'}[S.kind];
  $('nexth').textContent=TSUGI[S.next].n+'、支払総額 約'+R(r.p)+'万円の例。';
  // 言い切らない。平均と高い例で答えが割れる時は、そう書く
  const sa=x=>'約'+Math.abs(x)+'万円',near=Math.abs(d)<10;
- $('kuro').innerHTML=rep<lo||hi<rep?(near?'この条件では、<em>ほぼ同じ</em>見込み':`この条件では、${d>0?'乗り続ける':'買い替える'}ほうが<em>${sa(d)}</em>少ない見込み`):`平均の額で売れるなら、${near?'<em>ほぼ同じ</em>':(d>0?'乗り続ける':'買い替える')+`ほうが<em>${sa(d)}</em>少ない`}見込み`;
- $('soe').textContent=rep<lo||hi<rep?(d?`5年の差を月にすると、約${(Math.abs(d)/60).toFixed(1)}万円です。`:'5年の総額の差は、1万円もありません。'):`ただし、売れる額しだいです。${S.uru==null?'どちらの車も':'次の車が'}高く売れると、替えるほうが${sa(dh)}少ない見込みです。`;if(!rep)$('soe').textContent+='これからの修理が0円の時の答えです。下で足せます。';
+ $('kuro').innerHTML=kime?(near?'この条件では、<em>ほぼ同じ</em>見込み':`この条件では、${d>0?'乗り続ける':'買い替える'}ほうが<em>${sa(d)}</em>少ない見込み`):`平均の額で売れるなら、${near?'<em>ほぼ同じ</em>':(d>0?'乗り続ける':'買い替える')+`ほうが<em>${sa(d)}</em>少ない`}見込み`;
+ $('soe').textContent=kime?(d?`5年の差を月にすると、約${(Math.abs(d)/60).toFixed(1)}万円です。`:'5年の総額の差は、1万円もありません。'):`ただし、売れる額しだいです。${S.tsugi5!=null?'いまの車が':S.uru==null?'どちらの車も':'次の車が'}高く売れると、${dh?`替えるほうが${sa(dh)}少ない`:'ほぼ同じ'}見込みです。`;if(!rep)$('soe').textContent+='これからの修理が0円の時の答えです。下で足せます。';
  // 売る額のほうが大きい時は「残る」と書き、月の額は出さない
  const gk=v=>R(v)<0?`約${-R(v)}<i>万円 残る</i>`:`約${R(v)}<i>万円</i>`,ms=v=>R(v)<0?-R(v)+'万残る':R(v)+'万';$('ga').innerHTML=gk(a);$('gb').innerHTML=gk(b);$('ma').textContent=tsu(a);$('mb').textContent=tsu(b);$('da').textContent=ms(a);$('db').textContent=ms(b);
  const m=150/Math.max(a,b,1),h=(i,v)=>$(i).style.height=Math.max(0,v*m).toFixed(0)+'px';h('sa',r.noru);h('na',rep);h('sb',b);
@@ -106,7 +107,7 @@ function kaku(){
  $('kai').innerHTML=hi<=0?'この条件では、修理がなくても、替えるほうが少ない見込みです。':lo<=0?`修理がなくても、高く売れるなら替えるほうが少ない見込みです。平均の額で売れるなら、<b>約${R(hi)}万円</b>を超える修理が、替える目安です。`:R(hi)-R(lo)<3?`この条件では、これからの修理が<b>約${R(hi)}万円</b>を超えたら、替える目安です。`:`この条件では、これからの修理が<b>約${R(lo)}万円</b>までなら乗る、<b>約${R(hi)}万円</b>を超えたら替える目安です。その間は、売れる額しだいです。`;
  const n=x=>{const v=R(x*10)/10;return v?(v<0?'−':'')+Math.abs(v).toFixed(1):'0'};
  $('naka').innerHTML=[['次の車を買う','kau'],['いまの車を売る','uru'],['ガソリン','gas'],['毎年の税金','zei'],['任意保険、オイル','hoken'],['車検','sk'],['12か月点検','ten'],['タイヤ','tire'],['これからの修理','rep'],['5年後に売る','ato']].map(([l,k])=>`<tr><th scope="row">${l}</th><td>${n(k=='rep'?rep:r.A[k])}</td><td>${n(k=='rep'?0:r.B[k])}</td></tr>`).join('');
- $('goukei').innerHTML=`<tr><th scope="row">合計</th><td>${n(a)}</td><td>${n(b)}</td></tr><tr><th scope="row">高く売れた場合</th><td>${n(r.noruH+rep)}</td><td>${n(r.kaeH)}</td></tr>`;
+ $('takah').hidden=!ugo;$('goukei').innerHTML=`<tr><th scope="row">合計</th><td>${n(a)}</td><td>${n(b)}</td></tr>${ugo?`<tr><th scope="row">高く売れた場合</th><td>${n(r.noruH+rep)}</td><td>${n(r.kaeH)}</td></tr>`:''}`;
 }
 const ev=(n,p)=>window.gtag&&gtag('event',n,p);let sent={};const once=(n,p)=>{if(!sent[n]){sent[n]=1;ev(n,p)}};
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b){const k=b.parentNode.dataset.k;S[k]=k=='soon'?+b.value:b.value;if(k=='kind')S.uru=S.ato5=S.nen=null;if(k=='next')S.price=S.tsugi5=null;once('nannen_input');kaku()}
